@@ -1,0 +1,142 @@
+import React from 'react';
+
+const BENEFITS = [
+  {
+    step: "01",
+    title: "Concept-Focused Learning",
+    description: "We dismantle the habit of rote formula cramming. Every theorem, chemical reaction, and physical law is taught from first principles with intuitive visual proofs.",
+    icon: (
+      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+      </svg>
+    ),
+    badge: "First Principles"
+  },
+  {
+    step: "02",
+    title: "Personalized Guidance & Pacing",
+    description: "No two students learn at identical speeds. Our micro-cohorts (max 6) allow tutors to diagnose individual conceptual gaps and adapt weekly pacing accordingly.",
+    icon: (
+      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="m19 8 2 2 4-4" />
+      </svg>
+    ),
+    badge: "1:6 Micro-Batches"
+  },
+  {
+    step: "03",
+    title: "Interactive Online Sessions",
+    description: "Live, two-way audio-video with digital stylus whiteboards, interactive PhET physics simulations, and collaborative real-time problem solving.",
+    icon: (
+      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect width="18" height="12" x="3" y="4" rx="2" />
+        <line x1="2" x2="22" y1="20" y2="20" />
+      </svg>
+    ),
+    badge: "High Engagement"
+  },
+  {
+    step: "04",
+    title: "Structured Practice & Revision",
+    description: "Weekly targeted problem sets, previous 10-year board paper deep dives, and model answer frameworks that teach students exactly how examiners award marks.",
+    icon: (
+      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" x2="8" y1="13" y2="13" />
+        <line x1="16" x2="8" y1="17" y2="17" />
+        <line x1="10" x2="8" y1="9" y2="9" />
+      </svg>
+    ),
+    badge: "Board Marking Insights"
+  },
+  {
+    step: "05",
+    title: "Dedicated Doubt-Clearing Support",
+    description: "Students never have to wait for the next scheduled class to unblock difficult homework questions. Fast-response doubt resolution keeps momentum high.",
+    icon: (
+      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+        <line x1="12" x2="12.01" y1="17" y2="17" />
+      </svg>
+    ),
+    badge: "Never Stay Stuck"
+  },
+  {
+    step: "06",
+    title: "Parent-Friendly Communication",
+    description: "Monthly transparent performance reviews, attendance logs, and milestone updates so parents stay fully informed without unnecessary academic stress.",
+    icon: (
+      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    ),
+    badge: "Monthly Reviews"
+  }
+];
+
+export default function BenefitsSection() {
+  return (
+    <section id="why-us" className="py-20 bg-[#FAF9F5] border-b border-slate-200/60 relative">
+      <div className="container-custom">
+        
+        {/* Section Header */}
+        <div className="max-w-2xl mb-16">
+          <span className="section-tag">Teaching Methodology</span>
+          <h2 className="section-title">
+            Why Choose Our Academic Mentorship?
+          </h2>
+          <p className="section-description">
+            We focus on authentic conceptual understanding and disciplined study habits rather than unrealistic marketing claims. Here is how our daily pedagogy works:
+          </p>
+        </div>
+
+        {/* Asymmetrical Editorial Benefits Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {BENEFITS.map((item) => (
+            <div
+              key={item.step}
+              className="bg-white rounded-2xl border border-slate-200/90 p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                    {item.icon}
+                  </div>
+                  <span className="font-heading font-extrabold text-2xl text-slate-200 group-hover:text-indigo-200 transition-colors">
+                    {item.step}
+                  </span>
+                </div>
+
+                <div className="mb-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
+                    {item.badge}
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
+                  {item.title}
+                </h3>
+
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-400 group-hover:text-slate-700 transition-colors">
+                <svg className="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Curriculum aligned & diagnostic tested</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}

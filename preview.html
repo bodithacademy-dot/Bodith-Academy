@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduNexa | Premium Online Tuition for Grades 6–12 (CBSE · ICSE · IGCSE)</title>
+  <meta name="description" content="Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curricula. Build strong concepts and book a free demo class." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234F46E5'/><path d='M30 68V32l24 22 24-22v36' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+              800: '#3730A3'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #FAF9F5;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      letter-spacing: -0.02em;
+    }
+    .hero-gradient-bg {
+      background: radial-gradient(circle at 10% 20%, rgba(238, 242, 255, 0.9) 0%, rgba(250, 249, 245, 0) 50%),
+                  radial-gradient(circle at 90% 40%, rgba(245, 243, 255, 0.8) 0%, rgba(250, 249, 245, 0) 50%),
+                  radial-gradient(circle at 50% 90%, rgba(254, 243, 199, 0.4) 0%, rgba(250, 249, 245, 0) 60%),
+                  #FAF9F5;
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .whatsapp-pulse { animation: ripple 2.2s infinite; }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow { animation: floatGentle 5s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatGentle 6s ease-in-out infinite 2s; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+      padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.95rem; color: #FFFFFF;
+      background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px;
+      box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.35); cursor: pointer; transition: all 250ms ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%);
+      transform: translateY(-2px); box-shadow: 0 8px 22px 0 rgba(79, 70, 229, 0.45);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+      padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.95rem; color: #0F172A;
+      background-color: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); cursor: pointer; transition: all 250ms ease;
+    }
+    .btn-secondary:hover {
+      background-color: #F8FAFC; border-color: #CBD5E1; transform: translateY(-2px); color: #4F46E5;
+    }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+      padding: 0.875rem 1.5rem; font-weight: 600; font-size: 0.95rem; color: #FFFFFF;
+      background: #25D366; border-radius: 14px; border: none;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35); cursor: pointer; transition: all 250ms ease;
+    }
+    .btn-whatsapp:hover {
+      background: #20BD5A; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.45);
+    }
+    .container-custom {
+      width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem;
+    }
+    @media (min-width: 640px) { .container-custom { padding-left: 2rem; padding-right: 2rem; } }
+    .section-tag {
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4F46E5; margin-bottom: 0.75rem; display: inline-block;
+    }
+    .section-title {
+      font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #0F172A; margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .section-title { font-size: 2.75rem; } }
+    .section-description {
+      font-size: 1.125rem; color: #475569; max-width: 680px; line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F5] text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // Configurable Constants
+    const BRAND_NAME = "EduNexa";
+    const WHATSAPP_NUMBER = "919876543210";
+    const BUSINESS_PHONE = "+91 98765 43210";
+    const BUSINESS_EMAIL = "admissions@edunexa-tutoring.example.com";
+    const BUSINESS_LOCATION = "Bengaluru, Karnataka, India (Online Live Classes Nationwide & International)";
+
+    function buildWhatsAppUrl(message) {
+      const cleanNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
+      const defaultMsg = "Hello EduNexa team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message || defaultMsg)}`;
+    }
+
+    function openWhatsApp(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Datasets
+    const CURRICULA = [
+      { id: "CBSE", label: "Central Board (CBSE)" },
+      { id: "ICSE", label: "ICSE / ISC Board" },
+      { id: "IGCSE", label: "Cambridge IGCSE / A-Levels" },
+      { id: "Other", label: "State Board / Other Curricula" }
+    ];
+
+    const GRADES = [
+      { value: "6", label: "Grade 6" },
+      { value: "7", label: "Grade 7" },
+      { value: "8", label: "Grade 8" },
+      { value: "9", label: "Grade 9" },
+      { value: "10", label: "Grade 10 (Board Exam)" },
+      { value: "11", label: "Grade 11" },
+      { value: "12", label: "Grade 12 (Board Exam)" }
+    ];
+
+    const PROGRAMS_DATA = [
+      {
+        id: "prog-1",
+        title: "Middle School Foundation Program",
+        gradeRange: "Grades 6–8",
+        grades: ["6", "7", "8"],
+        curriculums: ["CBSE", "ICSE", "IGCSE", "Other"],
+        subjects: ["Mathematics", "Science"],
+        format: "Live Interactive (Max 6 Students or 1-on-1)",
+        description: "Build rock-solid arithmetic, pre-algebra, and fundamental scientific reasoning before high school. Focuses on mental math and inquiry-based science.",
+        highlights: ["First-principles conceptual approach", "Weekly analytical quizzes", "Visual whiteboard demonstrations"],
+        thumbnail: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+        badge: "Foundation Builder"
+      },
+      {
+        id: "prog-2",
+        title: "Grade 9–10 Board Mastery: Mathematics",
+        gradeRange: "Grades 9–10",
+        grades: ["9", "10"],
+        curriculums: ["CBSE", "ICSE"],
+        subjects: ["Mathematics"],
+        format: "3 Sessions/Week · Live Problem Solving",
+        description: "Deep dive into quadratic equations, coordinate geometry, trigonometry, and surface areas with step-by-step proofs and board-style step marking.",
+        highlights: ["NCERT / Selina exemplary problem sets", "Step-by-step board answer writing", "Formula derivation workshops"],
+        thumbnail: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+        badge: "Board Prep"
+      },
+      {
+        id: "prog-3",
+        title: "Grade 9–10 Science: Physics & Chemistry Focus",
+        gradeRange: "Grades 9–10",
+        grades: ["9", "10"],
+        curriculums: ["CBSE", "ICSE", "IGCSE"],
+        subjects: ["Physics", "Science"],
+        format: "Live Interactive Lab Demonstrations",
+        description: "Master optics, electricity, chemical reactions, and periodic trends through interactive simulations and real-life scientific case studies.",
+        highlights: ["Digital PhET physics simulations", "Numerical problem solving clinics", "Concept maps for rapid revision"],
+        thumbnail: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+        badge: "Popular Course"
+      },
+      {
+        id: "prog-4",
+        title: "Grade 11–12 Senior Secondary Physics",
+        gradeRange: "Grades 11–12",
+        grades: ["11", "12"],
+        curriculums: ["CBSE", "ICSE", "IGCSE"],
+        subjects: ["Physics"],
+        format: "Advanced Conceptual & Numerical Cohort",
+        description: "Rigorous treatment of Newtonian mechanics, electrostatics, electromagnetic induction, wave optics, and modern physics with deep mathematical rigor.",
+        highlights: ["Calculus-based physical derivations", "Multi-concept numerical drills", "Previous 10-year board paper deep dives"],
+        thumbnail: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80",
+        badge: "Senior Secondary"
+      },
+      {
+        id: "prog-5",
+        title: "Grade 11–12 Advanced Higher Mathematics",
+        gradeRange: "Grades 11–12",
+        grades: ["11", "12"],
+        curriculums: ["CBSE", "ICSE", "IGCSE", "Other"],
+        subjects: ["Mathematics"],
+        format: "Live Small Cohort or Personalized 1:1",
+        description: "Master differential & integral calculus, vectors, 3D geometry, matrices, and probability with an emphasis on visual graphing and logical rigor.",
+        highlights: ["Calculus from ground up", "Visual function transformations", "Individual doubt clearance after every class"],
+        thumbnail: "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=800&q=80",
+        badge: "High Rigor"
+      },
+      {
+        id: "prog-6",
+        title: "Cambridge IGCSE Extended Math & Physics",
+        gradeRange: "Grades 9–10",
+        grades: ["9", "10"],
+        curriculums: ["IGCSE"],
+        subjects: ["Mathematics", "Physics"],
+        format: "Cambridge Assessment Syllabus Aligned",
+        description: "Specially tailored for Cambridge IGCSE (0580/0625) learners. Focuses on command words, structured past paper walkthroughs, and investigative methods.",
+        highlights: ["Paper 2 & Paper 4 past paper walkthroughs", "Cambridge mark-scheme insights", "International standard problem solving"],
+        thumbnail: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+        badge: "Cambridge IGCSE"
+      },
+      {
+        id: "prog-7",
+        title: "Secondary Social Studies: History, Civics & Geography",
+        gradeRange: "Grades 6–10",
+        grades: ["6", "7", "8", "9", "10"],
+        curriculums: ["CBSE", "ICSE"],
+        subjects: ["Social Studies"],
+        format: "Storytelling & Map-Work Sessions",
+        description: "Transform Social Studies from rote memorization into engaging historical analysis, geographical map-skills, and constitutional awareness.",
+        highlights: ["Narrative timeline visualizations", "Interactive topographic map drills", "Point-wise structured answer frameworks"],
+        thumbnail: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+        badge: "Humanities & Maps"
+      },
+      {
+        id: "prog-8",
+        title: "1-on-1 Personalized Fast-Track Mentorship",
+        gradeRange: "Grades 6–12 (Custom)",
+        grades: ["6", "7", "8", "9", "10", "11", "12"],
+        curriculums: ["CBSE", "ICSE", "IGCSE", "Other"],
+        subjects: ["Mathematics", "Physics", "Science", "Social Studies"],
+        format: "Dedicated 1-on-1 Dedicated Tutor",
+        description: "Fully customized pace, topic selection, and schedule designed around the student's specific academic strengths, weak areas, and school test calendar.",
+        highlights: ["Custom diagnostic assessment", "Individual study plan & pacing", "Flexible weekend or evening slots"],
+        thumbnail: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
+        badge: "1-on-1 Exclusive"
+      }
+    ];
+
+    const SUBJECTS_DATA = [
+      {
+        id: "mathematics",
+        name: "Mathematics",
+        tagline: "From Arithmetic to Advanced Calculus",
+        grades: "Grades 6 to 12",
+        description: "Replace formula memorization with intuitive visual proofs, geometrical intuition, and systematic step-by-step problem-solving techniques.",
+        coreTopics: ["Algebra, Polynomials & Quadratic Equations", "Coordinate Geometry & Trigonometry", "Differential & Integral Calculus", "Probability & Linear Programming"],
+        image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "physics",
+        name: "Physics",
+        tagline: "Principles of the Natural Universe",
+        grades: "Grades 8 to 12",
+        description: "Demystify complex physical laws with real-world analogies, interactive PhET simulations, and structured derivation walkthroughs.",
+        coreTopics: ["Kinematics & Newtonian Mechanics", "Work, Energy & Gravitation", "Electricity & Electromagnetic Waves", "Optics, Thermodynamics & Modern Physics"],
+        image: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "science",
+        name: "Science (Chem & Bio)",
+        tagline: "Inquiry, Reactions & Life Systems",
+        grades: "Grades 6 to 10",
+        description: "Connect chemical equations, cellular biology, and environmental science through diagrammatic notes and practical application examples.",
+        coreTopics: ["Chemical Reactions, Acids & Bases", "Periodic Table & Chemical Bonding", "Life Processes & Genetics", "Human Physiology & Ecosystems"],
+        image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "social-studies",
+        name: "Social Studies",
+        tagline: "Civilization, Earth & Governance",
+        grades: "Grades 6 to 10",
+        description: "Engage with history as an unfolding story, understand geography through spatial map drills, and grasp democratic civics with clarity.",
+        coreTopics: ["Modern World & National History", "Physical Geography & Resources", "Democratic Politics & Constitution", "Economic Development & Sectors"],
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const TEACHERS_DATA = [
+      {
+        id: "teacher-1",
+        name: "Dr. Ananya Sharma",
+        roleBadge: "Lead Mathematics Faculty",
+        grades: "Grades 9–12",
+        qualifications: "Ph.D. in Applied Mathematics (IIT Delhi)",
+        experience: "12+ Years Teaching CBSE & ISC Boards",
+        photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+        bio: "Specializes in building intuitive spatial visualization for calculus, vectors, and coordinate geometry.",
+        teachingFocus: "Visual proof methods & exam answer structuring"
+      },
+      {
+        id: "teacher-2",
+        name: "Prof. Rajesh Nair",
+        roleBadge: "Senior Physics Educator",
+        grades: "Grades 10–12",
+        qualifications: "M.Tech in Engineering Physics (BITS Pilani)",
+        experience: "10+ Years Mentoring High School Physics",
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+        bio: "Uses interactive digital simulations and everyday lab demonstrations to make mechanics and optics crystal clear.",
+        teachingFocus: "First-principles derivations & numerical drills"
+      },
+      {
+        id: "teacher-3",
+        name: "Sarah Matthews",
+        roleBadge: "Cambridge IGCSE Specialist",
+        grades: "Grades 8–10",
+        qualifications: "M.Ed. in Secondary STEM, B.Sc. Chemistry",
+        experience: "8+ Years Cambridge & International Curriculum",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+        bio: "Expert in Cambridge command words and mark scheme analysis. Guides students to articulate analytical reasoning.",
+        teachingFocus: "Inquiry-led experiments & past paper mastery"
+      },
+      {
+        id: "teacher-4",
+        name: "Vikramaditya Roy",
+        roleBadge: "Humanities & Social Studies Mentor",
+        grades: "Grades 6–10",
+        qualifications: "M.A. in History & International Studies (JNU)",
+        experience: "9+ Years CBSE & ICSE Board Coaching",
+        photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+        bio: "Turns history and geography into fascinating narratives rather than dry memorization. Champions thematic timelines.",
+        teachingFocus: "Thematic memory maps & analytical writing"
+      }
+    ];
+
+    const TESTIMONIALS_DATA = [
+      {
+        id: "test-1",
+        author: "Pooja V. (Parent)",
+        studentRelation: "Mother of Aayush (Grade 10 CBSE)",
+        rating: 5,
+        tag: "Board Exam Prep",
+        quote: "The personalized attention in Grade 10 Math and Science made an enormous difference. Aayush used to fear trigonometry and physics numericals, but his tutor broke down concepts step by step until he gained genuine confidence.",
+        highlight: "Gained true confidence in Physics numericals",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"
+      },
+      {
+        id: "test-2",
+        author: "Rohan M. (Student)",
+        studentRelation: "Grade 12 ISC Student",
+        rating: 5,
+        tag: "Physics & Calculus",
+        quote: "Unlike regular tuition centers with 40 students, EduNexa's small cohort gave me space to ask doubts immediately. My tutor's visual explanations of electromagnetic induction and integration made board revision stress-free.",
+        highlight: "Space to ask doubts freely in every session",
+        avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80"
+      },
+      {
+        id: "test-3",
+        author: "Kavita & Suresh N. (Parents)",
+        studentRelation: "Parents of Anika (Grade 8 ICSE)",
+        rating: 5,
+        tag: "Middle School Foundation",
+        quote: "We were looking for tutors who focus on 'why' rather than just 'how to pass tests.' EduNexa's monthly progress reviews and responsive tutors keep us completely informed without micromanaging.",
+        highlight: "Transparent monthly progress reviews",
+        avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80"
+      }
+    ];
+
+    const FAQS_DATA = [
+      {
+        id: "faq-1",
+        question: "Which grades do you teach?",
+        answer: "We offer tailored academic programs for students from Grade 6 to Grade 12. Our courses are divided into Middle School Foundation (Grades 6–8), Secondary Board Preparation (Grades 9–10), and Senior Secondary Advanced Streams (Grades 11–12)."
+      },
+      {
+        id: "faq-2",
+        question: "Which curricula and boards are supported?",
+        answer: "We support the Central Board of Secondary Education (CBSE), Indian Certificate of Secondary Education (ICSE / ISC), and Cambridge International (IGCSE / A-Levels)."
+      },
+      {
+        id: "faq-3",
+        question: "What subjects are available?",
+        answer: "We specialize in Mathematics, Physics, General Science (Chemistry & Biology for Grades 6–10), and Social Studies (History, Geography, and Civics). For Grades 11–12, we offer specialized cohorts in Higher Mathematics and Senior Physics."
+      },
+      {
+        id: "faq-4",
+        question: "Are the classes conducted online, and what is the batch size?",
+        answer: "Yes, all sessions are conducted live online via high-definition, two-way interactive video classrooms with digital whiteboard integration. Batches are capped at a maximum of 6 students, or 1-on-1 private tuition."
+      },
+      {
+        id: "faq-5",
+        question: "Can we attend a free demo class before enrolling?",
+        answer: "Absolutely! We encourage every student and parent to experience our teaching approach firsthand. You can book a complimentary, 45-minute live demo class through the booking form on this page or via WhatsApp."
+      },
+      {
+        id: "faq-6",
+        question: "How do we choose the right program for our child?",
+        answer: "Use our interactive Course Finder at the top of this page to select your child's current grade, school board, and subject. Once you submit a demo request, our academic counselor connects with you to evaluate your child's learning goals."
+      },
+      {
+        id: "faq-7",
+        question: "How can parents track progress and enquire about classes?",
+        answer: "Parents receive monthly structured feedback reports detailing attendance, homework completion, conceptual mastery milestones, and test performance. You can reach out directly via WhatsApp or phone anytime."
+      },
+      {
+        id: "faq-8",
+        question: "Are study materials and doubt-clearing sessions available?",
+        answer: "Yes. Enrolled students receive curated chapter notes, formula sheets, and past-year question compilations, along with dedicated weekly doubt-clearing clinics."
+      }
+    ];
+
+    // Main App Component
+    function App() {
+      const [finderFilters, setFinderFilters] = useState({ grade: '', curriculum: '', subject: '' });
+      const [activePill, setActivePill] = useState('all');
+      const [openFaq, setOpenFaq] = useState('faq-1');
+      const [testIndex, setTestIndex] = useState(0);
+
+      // Demo Form State
+      const [demoForm, setDemoForm] = useState({
+        studentName: '',
+        parentName: '',
+        mobile: '',
+        email: '',
+        grade: '10',
+        curriculum: 'CBSE',
+        subject: 'Mathematics',
+        preferredDate: '',
+        preferredTime: 'Evening (5:00 PM – 7:00 PM)',
+        consent: true
+      });
+      const [demoErrors, setDemoErrors] = useState({});
+      const [isDemoSubmitted, setIsDemoSubmitted] = useState(false);
+
+      const scrollTo = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      // Filtered programs logic
+      const filteredPrograms = useMemo(() => {
+        return PROGRAMS_DATA.filter((prog) => {
+          if (finderFilters.grade && !prog.grades.includes(finderFilters.grade)) return false;
+          if (finderFilters.curriculum && !prog.curriculums.includes(finderFilters.curriculum)) return false;
+          if (finderFilters.subject) {
+            const hasSub = prog.subjects.some(s => s.toLowerCase().includes(finderFilters.subject.toLowerCase()));
+            if (!hasSub) return false;
+          }
+          if (activePill === 'foundation') return prog.grades.some(g => ['6','7','8'].includes(g));
+          if (activePill === 'secondary') return prog.grades.some(g => ['9','10'].includes(g));
+          if (activePill === 'senior') return prog.grades.some(g => ['11','12'].includes(g));
+          if (activePill === 'cbse') return prog.curriculums.includes('CBSE');
+          if (activePill === 'icse') return prog.curriculums.includes('ICSE');
+          if (activePill === 'igcse') return prog.curriculums.includes('IGCSE');
+          return true;
+        });
+      }, [finderFilters, activePill]);
+
+      const handleDemoSubmit = (e) => {
+        e.preventDefault();
+        const errs = {};
+        if (!demoForm.studentName.trim()) errs.studentName = 'Student name is required.';
+        if (!demoForm.parentName.trim()) errs.parentName = 'Parent name is required.';
+        const cleanMobile = demoForm.mobile.replace(/\D/g, '');
+        if (!/^[6-9]\d{9}$/.test(cleanMobile)) errs.mobile = 'Enter a valid 10-digit Indian mobile number.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(demoForm.email.trim())) errs.email = 'Enter a valid email address.';
+        if (!demoForm.consent) errs.consent = 'Consent required.';
+
+        setDemoErrors(errs);
+        if (Object.keys(errs).length === 0) {
+          setIsDemoSubmitted(true);
+        }
+      };
+
+      const launchDemoWhatsApp = () => {
+        const msg = `*🎓 Free Demo Class Request — ${BRAND_NAME}*\n• *Student Name:* ${demoForm.studentName}\n• *Parent:* ${demoForm.parentName}\n• *Grade:* Grade ${demoForm.grade}\n• *Board:* ${demoForm.curriculum}\n• *Subject:* ${demoForm.subject}\n• *Mobile:* +91 ${demoForm.mobile}\n• *Email:* ${demoForm.email}\n${demoForm.preferredDate ? `• *Date:* ${demoForm.preferredDate}` : ''}\n• *Time:* ${demoForm.preferredTime}\n\n_Hello counselor, please confirm slot availability._`;
+        openWhatsApp(buildWhatsAppUrl(msg));
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          
+          {/* Header */}
+          <header className="sticky top-0 z-50 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-slate-200/80 py-4">
+            <div className="container-custom flex items-center justify-between">
+              <a href="#hero" className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 flex items-center justify-center text-white shadow-md">
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+                </div>
+                <div>
+                  <span className="font-heading font-extrabold text-xl text-slate-900 tracking-tight">{BRAND_NAME}</span>
+                  <span className="text-[10px] font-semibold text-slate-500 uppercase block -mt-1">Grades 6–12 Tuition</span>
+                </div>
+              </a>
+
+              <nav className="hidden lg:flex items-center gap-1">
+                {['Home', 'Programs', 'Subjects', 'Why Us', 'Our Teachers', 'About', 'FAQs', 'Contact'].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollTo(item.toLowerCase().replace(' ', '-'))}
+                    className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  >
+                    {item}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => openWhatsApp(buildWhatsAppUrl())}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg"
+                >
+                  <span>WhatsApp</span>
+                </button>
+                <button
+                  onClick={() => scrollTo('book-demo')}
+                  className="btn-primary text-xs sm:text-sm !py-2.5 !px-5"
+                >
+                  Book Free Demo
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* Hero Section */}
+          <section id="hero" className="relative pt-24 pb-20 hero-gradient-bg">
+            <div className="container-custom">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div className="lg:col-span-7 text-left">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-sm text-xs font-semibold text-indigo-900 mb-6">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Admissions Open for 2025–26</span>
+                    <span className="text-slate-300">|</span>
+                    <span className="text-indigo-600 font-bold">CBSE · ICSE · IGCSE</span>
+                  </div>
+
+                  <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                    Learn Better. <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-700">
+                      Understand Better.
+                    </span> <br />
+                    Achieve Better.
+                  </h1>
+
+                  <p className="text-lg text-slate-600 leading-relaxed mb-6 max-w-xl">
+                    Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curricula. Build strong concepts, gain confidence, and achieve your academic goals with expert guidance.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 py-2 px-4 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-700 mb-8">
+                    <span className="text-indigo-600 font-bold uppercase text-[11px]">Core Subjects:</span>
+                    <span className="font-semibold text-slate-900">Mathematics</span> ·
+                    <span className="font-semibold text-slate-900">Physics</span> ·
+                    <span className="font-semibold text-slate-900">Science</span> ·
+                    <span className="font-semibold text-slate-900">Social Studies</span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center gap-4">
+                    <button onClick={() => scrollTo('book-demo')} className="btn-primary w-full sm:w-auto !py-4 !px-8 text-base">
+                      Book a Free Demo →
+                    </button>
+                    <button onClick={() => scrollTo('programs')} className="btn-secondary w-full sm:w-auto !py-4 !px-7 text-base">
+                      Explore Programs ↓
+                    </button>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 relative flex justify-center">
+                  <div className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                    <img
+                      src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
+                      alt="Student studying online"
+                      className="w-full h-[460px] object-cover"
+                    />
+                    <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/90 backdrop-blur-md shadow-lg">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Interactive Live Session</span>
+                        <span className="text-[11px] text-slate-500">1:6 Cohort</span>
+                      </div>
+                      <p className="text-xs font-semibold text-slate-800">Concept-First Derivations & Digital Whiteboards</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* Quick Course Finder Bar */}
+          <section id="course-finder" className="relative -mt-8 z-30 mb-16">
+            <div className="container-custom">
+              <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+                <div className="mb-4">
+                  <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">Quick Course Discovery</span>
+                  <h2 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">Find the Right Tuition Program</h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">1. Grade</label>
+                    <select
+                      value={finderFilters.grade}
+                      onChange={(e) => setFinderFilters({ ...finderFilters, grade: e.target.value })}
+                      className="w-full bg-slate-50 text-slate-800 text-sm py-3 px-3.5 rounded-xl border border-slate-200"
+                    >
+                      <option value="">Any Grade (6 to 12)</option>
+                      {GRADES.map(g => <option key={g.value} value={g.value}>Grade {g.value}</option>)}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">2. Curriculum</label>
+                    <select
+                      value={finderFilters.curriculum}
+                      onChange={(e) => setFinderFilters({ ...finderFilters, curriculum: e.target.value })}
+                      className="w-full bg-slate-50 text-slate-800 text-sm py-3 px-3.5 rounded-xl border border-slate-200"
+                    >
+                      <option value="">Any Curriculum / Board</option>
+                      {CURRICULA.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">3. Subject</label>
+                    <select
+                      value={finderFilters.subject}
+                      onChange={(e) => setFinderFilters({ ...finderFilters, subject: e.target.value })}
+                      className="w-full bg-slate-50 text-slate-800 text-sm py-3 px-3.5 rounded-xl border border-slate-200"
+                    >
+                      <option value="">All Subjects</option>
+                      <option value="Mathematics">Mathematics</option>
+                      <option value="Physics">Physics</option>
+                      <option value="Science">Science (Chem/Bio)</option>
+                      <option value="Social Studies">Social Studies</option>
+                    </select>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => scrollTo('programs')}
+                      className="btn-primary flex-1 !py-3 text-sm font-bold"
+                    >
+                      Find Programs
+                    </button>
+                    {(finderFilters.grade || finderFilters.curriculum || finderFilters.subject) && (
+                      <button
+                        onClick={() => setFinderFilters({ grade: '', curriculum: '', subject: '' })}
+                        className="p-3 text-slate-400 hover:text-slate-600 border border-slate-200 rounded-xl"
+                        title="Reset"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Programs Section */}
+          <section id="programs" className="py-20 bg-[#FAF9F5] border-t border-slate-200">
+            <div className="container-custom">
+              <div className="max-w-2xl mb-8">
+                <span className="section-tag">Targeted Academic Cohorts</span>
+                <h2 className="section-title">Programs & Tuition Batches</h2>
+                <p className="section-description">Taught in micro-batches of max 6 students or 1-on-1 personalized tracks.</p>
+              </div>
+
+              {/* Quick Pills */}
+              <div className="flex gap-2 overflow-x-auto pb-4 mb-8">
+                {[
+                  { id: 'all', label: 'All Programs' },
+                  { id: 'foundation', label: 'Grades 6–8 Foundation' },
+                  { id: 'secondary', label: 'Grades 9–10 Board' },
+                  { id: 'senior', label: 'Grades 11–12 Advanced' },
+                  { id: 'cbse', label: 'CBSE' },
+                  { id: 'icse', label: 'ICSE' },
+                  { id: 'igcse', label: 'Cambridge IGCSE' }
+                ].map(p => (
+                  <button
+                    key={p.id}
+                    onClick={() => setActivePill(p.id)}
+                    className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap ${
+                      activePill === p.id ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Cards Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {filteredPrograms.map(prog => (
+                  <div key={prog.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div className="relative aspect-[16/10] bg-slate-100">
+                        <img src={prog.thumbnail} alt={prog.title} className="w-full h-full object-cover" />
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-white text-indigo-900 shadow">
+                          {prog.badge}
+                        </span>
+                        <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold text-white bg-slate-900/80">
+                          {prog.gradeRange}
+                        </span>
+                      </div>
+                      <div className="p-5">
+                        <div className="flex gap-1 mb-2">
+                          {prog.subjects.map(s => (
+                            <span key={s} className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">{s}</span>
+                          ))}
+                        </div>
+                        <h3 className="font-heading font-bold text-lg text-slate-900 mb-2">{prog.title}</h3>
+                        <p className="text-xs text-slate-600 mb-4 line-clamp-3 leading-relaxed">{prog.description}</p>
+                      </div>
+                    </div>
+
+                    <div className="p-5 pt-0 border-t border-slate-100">
+                      <p className="text-[11px] text-slate-500 my-2">{prog.format}</p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          onClick={() => {
+                            setDemoForm(d => ({ ...d, grade: prog.grades[0], subject: prog.subjects[0] }));
+                            scrollTo('book-demo');
+                          }}
+                          className="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold"
+                        >
+                          Book Demo
+                        </button>
+                        <button
+                          onClick={() => {
+                            const msg = `Hello! I would like to enquire about *${prog.title}* (${prog.gradeRange}).`;
+                            openWhatsApp(buildWhatsAppUrl(msg));
+                          }}
+                          className="py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold"
+                        >
+                          Enquire
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Subjects Section */}
+          <section id="subjects" className="py-20 bg-white border-t border-slate-200">
+            <div className="container-custom">
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="section-tag">Academic Disciplines</span>
+                <h2 className="section-title">Subjects We Teach</h2>
+                <p className="section-description mx-auto">Deep conceptual mastery across the 4 core high school disciplines.</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {SUBJECTS_DATA.map(sub => (
+                  <div key={sub.id} className="bg-[#FAF9F5] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                      <img src={sub.image} alt={sub.name} className="w-full h-36 object-cover rounded-xl mb-4" />
+                      <span className="text-[10px] font-bold uppercase text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">{sub.grades}</span>
+                      <h3 className="font-heading font-bold text-xl text-slate-900 mt-2 mb-1">{sub.name}</h3>
+                      <p className="text-xs text-indigo-600 font-semibold mb-3">{sub.tagline}</p>
+                      <p className="text-xs text-slate-600 mb-4 leading-relaxed">{sub.description}</p>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setFinderFilters({ ...finderFilters, subject: sub.name });
+                        scrollTo('programs');
+                      }}
+                      className="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1"
+                    >
+                      View Programs →
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Why Choose Us */}
+          <section id="why-us" className="py-20 bg-[#FAF9F5] border-t border-slate-200">
+            <div className="container-custom">
+              <div className="max-w-2xl mb-16">
+                <span className="section-tag">Teaching Methodology</span>
+                <h2 className="section-title">Why Choose Our Mentorship?</h2>
+                <p className="section-description">We focus on genuine conceptual mastery rather than rote memorization.</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { num: "01", title: "Concept-Focused Learning", desc: "First-principles derivations and intuitive visual models instead of formula cramming." },
+                  { num: "02", title: "Personalized Guidance", desc: "Micro-batches capped at 6 students ensure tutors adapt weekly pacing to each child." },
+                  { num: "03", title: "Interactive Online Sessions", desc: "Two-way video with digital stylus whiteboards and interactive physics simulations." },
+                  { num: "04", title: "Structured Practice & Revision", desc: "Weekly topical worksheets and 10-year board paper deep dives with marking schemes." },
+                  { num: "05", title: "Doubt-Clearing Support", desc: "Priority doubt resolution ensures no student stays blocked on homework problems." },
+                  { num: "06", title: "Parent-Friendly Communication", desc: "Monthly transparent performance reviews and milestone logs keep parents in sync." }
+                ].map(item => (
+                  <div key={item.num} className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                      <span className="font-heading font-extrabold text-2xl text-slate-300 mb-2 block">{item.num}</span>
+                      <h3 className="font-heading font-bold text-lg text-slate-900 mb-2">{item.title}</h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* How It Works */}
+          <section id="how-it-works" className="py-20 bg-white border-t border-slate-200">
+            <div className="container-custom">
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="section-tag">Enrollment Journey</span>
+                <h2 className="section-title">How It Works</h2>
+                <p className="section-description mx-auto">4 simple steps to commence weekly structured online tuition.</p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { step: "1", title: "Choose Grade & Board", desc: "Select Grade (6–12) and board (CBSE, ICSE, Cambridge)." },
+                  { step: "2", title: "Explore Programs", desc: "Browse foundation, board mastery, or 1-on-1 cohorts." },
+                  { step: "3", title: "Book a Free Demo", desc: "Schedule a 45-minute trial session with a senior mentor." },
+                  { step: "4", title: "Connect & Get Started", desc: "Review diagnostic feedback and confirm weekly slots." }
+                ].map(s => (
+                  <div key={s.step} className="bg-[#FAF9F5] rounded-2xl border border-slate-200 p-6">
+                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center mb-4">
+                      {s.step}
+                    </div>
+                    <h3 className="font-heading font-bold text-base text-slate-900 mb-1">{s.title}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Teachers Section */}
+          <section id="our-teachers" className="py-20 bg-[#FAF9F5] border-t border-slate-200">
+            <div className="container-custom">
+              <div className="flex justify-between items-end mb-16">
+                <div>
+                  <span className="section-tag">Faculty Profiles</span>
+                  <h2 className="section-title">Meet Our Expert Teachers</h2>
+                  <p className="section-description">Dedicated educators with deep board experience.</p>
+                </div>
+                <span className="text-xs text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-lg">Sample Demo Profiles</span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {TEACHERS_DATA.map(t => (
+                  <div key={t.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between">
+                    <div>
+                      <img src={t.photo} alt={t.name} className="w-full h-48 object-cover object-top" />
+                      <div className="p-5">
+                        <span className="text-[11px] font-bold text-indigo-600 uppercase block mb-1">{t.roleBadge}</span>
+                        <h3 className="font-heading font-bold text-lg text-slate-900 mb-1">{t.name}</h3>
+                        <p className="text-xs font-semibold text-slate-700 mb-1">{t.qualifications}</p>
+                        <p className="text-[11px] text-slate-500 mb-3">{t.experience}</p>
+                        <p className="text-xs text-slate-600 leading-relaxed">{t.bio}</p>
+                      </div>
+                    </div>
+                    <div className="p-5 pt-0">
+                      <button
+                        onClick={() => {
+                          setDemoForm(d => ({ ...d, subject: t.teachingFocus.includes('Physics') ? 'Physics' : 'Mathematics' }));
+                          scrollTo('book-demo');
+                        }}
+                        className="w-full py-2 bg-slate-900 text-white rounded-xl text-xs font-bold"
+                      >
+                        Request Demo with Faculty
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* About Section */}
+          <section id="about" className="py-20 bg-white border-t border-slate-200">
+            <div className="container-custom">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-5">
+                  <img
+                    src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80"
+                    alt="Teacher explaining concepts"
+                    className="w-full rounded-2xl shadow-xl border-4 border-[#FAF9F5]"
+                  />
+                </div>
+                <div className="lg:col-span-7">
+                  <span className="section-tag">About Our Platform</span>
+                  <h2 className="section-title">Built Around How Students Truly Learn</h2>
+                  <p className="text-base text-slate-600 leading-relaxed mb-6">
+                    {BRAND_NAME} brings academic rigor into an intimate, interactive online studio environment. We eliminate passive lectures in favor of active student dialogue, live whiteboards, and customized study pacing.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div className="p-4 rounded-xl bg-[#FAF9F5] border border-slate-200">
+                      <h4 className="font-bold text-sm text-slate-900 mb-1">Conceptual Understanding</h4>
+                      <p className="text-xs text-slate-600">Visual derivations and real-life models before board past papers.</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-[#FAF9F5] border border-slate-200">
+                      <h4 className="font-bold text-sm text-slate-900 mb-1">Student-Centered Pacing</h4>
+                      <p className="text-xs text-slate-600">Adaptive curriculum tailored around each school's test schedule.</p>
+                    </div>
+                  </div>
+                  <button onClick={() => scrollTo('book-demo')} className="btn-primary text-xs !py-3 !px-6">
+                    Schedule Free 45-Min Demo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Testimonials */}
+          <section id="testimonials" className="py-20 bg-[#FAF9F5] border-t border-slate-200">
+            <div className="container-custom">
+              <div className="text-center max-w-xl mx-auto mb-12">
+                <span className="section-tag">Parent & Student Voice</span>
+                <h2 className="section-title">What Families Say</h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                {TESTIMONIALS_DATA.map(item => (
+                  <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-amber-500 font-bold">★★★★★</span>
+                        <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">{item.tag}</span>
+                      </div>
+                      <h4 className="font-bold text-slate-900 text-sm mb-2">"{item.highlight}"</h4>
+                      <p className="text-xs text-slate-600 italic leading-relaxed mb-4">"{item.quote}"</p>
+                    </div>
+                    <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
+                      <img src={item.avatar} alt={item.author} className="w-9 h-9 rounded-full object-cover" />
+                      <div>
+                        <p className="font-bold text-xs text-slate-900">{item.author}</p>
+                        <p className="text-[10px] text-slate-500">{item.studentRelation}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-center text-xs text-slate-400 italic">*Illustrative sample testimonials for layout preview.</p>
+            </div>
+          </section>
+
+          {/* FAQs */}
+          <section id="faqs" className="py-20 bg-white border-t border-slate-200">
+            <div className="container-custom max-w-3xl">
+              <div className="text-center mb-12">
+                <span className="section-tag">Got Questions?</span>
+                <h2 className="section-title">Frequently Asked Questions</h2>
+              </div>
+
+              <div className="space-y-3">
+                {FAQS_DATA.map(faq => (
+                  <div key={faq.id} className="rounded-xl border border-slate-200 bg-[#FAF9F5] overflow-hidden">
+                    <button
+                      onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
+                      className="w-full text-left p-4 sm:p-5 flex justify-between items-center font-bold text-sm text-slate-900"
+                    >
+                      <span>{faq.question}</span>
+                      <span>{openFaq === faq.id ? '−' : '+'}</span>
+                    </button>
+                    {openFaq === faq.id && (
+                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-200">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Book Demo Form */}
+          <section id="book-demo" className="py-20 bg-[#FAF9F5] border-t border-slate-200">
+            <div className="container-custom max-w-3xl">
+              <div className="text-center mb-10">
+                <span className="editorial-badge bg-indigo-100 text-indigo-800 border border-indigo-200 mb-2">★ 100% Free Trial</span>
+                <h2 className="section-title">Book Your 45-Minute Free Demo</h2>
+                <p className="section-description mx-auto">Experience our whiteboard classroom and get a free diagnostic assessment.</p>
+              </div>
+
+              <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xl">
+                {!isDemoSubmitted ? (
+                  <form onSubmit={handleDemoSubmit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Student Full Name *</label>
+                        <input
+                          type="text"
+                          value={demoForm.studentName}
+                          onChange={e => setDemoForm({ ...demoForm, studentName: e.target.value })}
+                          placeholder="e.g. Aryan Sharma"
+                          className="w-full bg-slate-50 text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200"
+                        />
+                        {demoErrors.studentName && <p className="text-rose-500 text-xs mt-1">{demoErrors.studentName}</p>}
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Parent / Guardian Name *</label>
+                        <input
+                          type="text"
+                          value={demoForm.parentName}
+                          onChange={e => setDemoForm({ ...demoForm, parentName: e.target.value })}
+                          placeholder="e.g. Meera Sharma"
+                          className="w-full bg-slate-50 text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200"
+                        />
+                        {demoErrors.parentName && <p className="text-rose-500 text-xs mt-1">{demoErrors.parentName}</p>}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Parent Mobile (10-Digit) *</label>
+                        <input
+                          type="tel"
+                          value={demoForm.mobile}
+                          onChange={e => setDemoForm({ ...demoForm, mobile: e.target.value })}
+                          placeholder="98765 43210"
+                          maxLength="10"
+                          className="w-full bg-slate-50 text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200"
+                        />
+                        {demoErrors.mobile && <p className="text-rose-500 text-xs mt-1">{demoErrors.mobile}</p>}
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address *</label>
+                        <input
+                          type="email"
+                          value={demoForm.email}
+                          onChange={e => setDemoForm({ ...demoForm, email: e.target.value })}
+                          placeholder="name@example.com"
+                          className="w-full bg-slate-50 text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200"
+                        />
+                        {demoErrors.email && <p className="text-rose-500 text-xs mt-1">{demoErrors.email}</p>}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Grade</label>
+                        <select
+                          value={demoForm.grade}
+                          onChange={e => setDemoForm({ ...demoForm, grade: e.target.value })}
+                          className="w-full bg-slate-50 text-slate-900 text-sm p-2.5 rounded-xl border border-slate-200"
+                        >
+                          {GRADES.map(g => <option key={g.value} value={g.value}>Grade {g.value}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Board / Curriculum</label>
+                        <select
+                          value={demoForm.curriculum}
+                          onChange={e => setDemoForm({ ...demoForm, curriculum: e.target.value })}
+                          className="w-full bg-slate-50 text-slate-900 text-sm p-2.5 rounded-xl border border-slate-200"
+                        >
+                          {CURRICULA.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Target Subject</label>
+                        <select
+                          value={demoForm.subject}
+                          onChange={e => setDemoForm({ ...demoForm, subject: e.target.value })}
+                          className="w-full bg-slate-50 text-slate-900 text-sm p-2.5 rounded-xl border border-slate-200"
+                        >
+                          <option value="Mathematics">Mathematics</option>
+                          <option value="Physics">Physics</option>
+                          <option value="Science">Science (Chem/Bio)</option>
+                          <option value="Social Studies">Social Studies</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="pt-2">
+                      <label className="flex items-center gap-2 text-xs text-slate-600">
+                        <input
+                          type="checkbox"
+                          checked={demoForm.consent}
+                          onChange={e => setDemoForm({ ...demoForm, consent: e.target.checked })}
+                          className="w-4 h-4 text-indigo-600 rounded"
+                        />
+                        <span>I consent to receiving class links and updates via WhatsApp/Email.</span>
+                      </label>
+                      {demoErrors.consent && <p className="text-rose-500 text-xs mt-1">{demoErrors.consent}</p>}
+                    </div>
+
+                    <button type="submit" className="btn-primary w-full !py-4 text-base font-bold shadow-lg">
+                      Request My Free Demo Class →
+                    </button>
+                  </form>
+                ) : (
+                  <div className="text-center py-6">
+                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">✓</div>
+                    <h3 className="font-heading font-bold text-2xl text-slate-900 mb-2">Demo Request Prepared!</h3>
+                    <p className="text-sm text-slate-600 max-w-md mx-auto mb-6">
+                      Thank you, <strong>{demoForm.parentName}</strong>! Details prepared for <strong>{demoForm.studentName}</strong> (Grade {demoForm.grade}, {demoForm.curriculum} — {demoForm.subject}).
+                    </p>
+                    <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs max-w-md mx-auto mb-6 text-left">
+                      <strong>Frontend Notice:</strong> Click below to open WhatsApp with your details prefilled and directly connect with our counselor.
+                    </div>
+                    <div className="flex justify-center gap-4">
+                      <button onClick={launchDemoWhatsApp} className="btn-whatsapp !py-3 !px-6 text-xs font-bold">
+                        Confirm on WhatsApp
+                      </button>
+                      <button onClick={() => setIsDemoSubmitted(false)} className="btn-secondary !py-3 !px-4 text-xs">
+                        Edit Details
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* Contact Section */}
+          <section id="contact" className="py-20 bg-white border-t border-slate-200">
+            <div className="container-custom">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div>
+                  <span className="section-tag">Direct Admissions</span>
+                  <h2 className="section-title">Get in Touch</h2>
+                  <p className="section-description mb-6">Have questions regarding syllabus or schedule?</p>
+                  
+                  <div className="space-y-3 text-sm">
+                    <p><strong>Phone:</strong> {BUSINESS_PHONE}</p>
+                    <p><strong>Email:</strong> {BUSINESS_EMAIL}</p>
+                    <p><strong>Location:</strong> {BUSINESS_LOCATION}</p>
+                  </div>
+                </div>
+
+                <div className="bg-[#FAF9F5] p-6 rounded-2xl border border-slate-200">
+                  <h3 className="font-heading font-bold text-lg mb-4">Quick WhatsApp Enquiry</h3>
+                  <p className="text-xs text-slate-600 mb-4">Speak with an admissions counselor right away.</p>
+                  <button onClick={() => openWhatsApp(buildWhatsAppUrl())} className="btn-whatsapp w-full">
+                    Chat with Counselor on WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="bg-[#0A0F1D] text-slate-400 py-12 border-t border-slate-800">
+            <div className="container-custom text-center text-xs space-y-3">
+              <p className="font-heading font-bold text-white text-base">{BRAND_NAME} Academic Tutoring</p>
+              <p>CBSE · ICSE · Cambridge IGCSE | Grades 6–12 Online Tuition</p>
+              <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+            </div>
+          </footer>
+
+          {/* Floating WhatsApp Button */}
+          <div className="fixed bottom-6 right-6 z-50">
+            <a
+              href={buildWhatsAppUrl()}
+              onClick={(e) => { e.preventDefault(); openWhatsApp(buildWhatsAppUrl()); }}
+              className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl whatsapp-pulse hover:scale-110 transition-all"
+              title="Chat on WhatsApp"
+            >
+              <svg className="w-8 h-8 fill-white" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.796.814 3.181 0 5.768-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.748 0-3.393-.453-4.834-1.251l-5.166 1.353 1.378-5.035c-.885-1.488-1.378-3.218-1.378-5.067 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

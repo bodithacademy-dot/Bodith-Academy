@@ -36,16 +36,8 @@ export default function App() {
   };
 
   // Handle when user clicks "Enquire / Book Demo" on a program card
-  const handleSelectProgramForDemo = (program) => {    setPrefilledProgram(program);
-    const demoEl = document.getElementById('book-demo');
-    if (demoEl) {
-      demoEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // Handle when user clicks "Enquire" on a teacher card
-  const handleSelectTeacherForDemo = (teacher) => {
-    setPrefilledTeacher(teacher);
+  const handleSelectProgramForDemo = (program) => {
+    setPrefilledProgram(program);
     const demoEl = document.getElementById('book-demo');
     if (demoEl) {
       demoEl.scrollIntoView({ behavior: 'smooth' });

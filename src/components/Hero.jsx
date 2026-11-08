@@ -15,10 +15,10 @@ export default function Hero() {
 
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Text Column (Col 7) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
+
             {/* Curriculum Pill Badge */}
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-indigo-100 shadow-sm text-xs font-semibold text-indigo-900 mb-6 backdrop-blur-sm">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -29,11 +29,10 @@ export default function Hero() {
 
             {/* Expressive Editorial Headline */}
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-6">
-              Learn Better. <br />
+              Learn Today. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700">
-                Understand Better.
-              </span> <br />
-              Achieve Better.
+                Lead Tomorrow.
+              </span>
             </h1>
 
             {/* Supporting Text */}
@@ -111,7 +110,7 @@ export default function Hero() {
 
           {/* Right Visual Column (Col 5) — Asymmetric Overlapping Editorial Card Composition */}
           <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center">
-            
+
             {/* Background Decorative Framing */}
             <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-100/70 via-white/40 to-amber-100/50 rounded-3xl -rotate-2 -z-10 shadow-lg border border-white/60" />
 
@@ -123,7 +122,7 @@ export default function Hero() {
                 className="w-full h-[440px] sm:h-[480px] object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="eager"
               />
-              
+
               {/* Subtle Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
 
@@ -152,29 +151,8 @@ export default function Hero() {
                 </svg>
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-900">1:6 Cohort or 1:1</p>
+                <p className="text-xs font-bold text-slate-900">1:1 Cohort or 1:6</p>
                 <p className="text-[10px] text-slate-500 leading-tight">Every doubt answered in real time</p>
-              </div>
-            </div>
-
-            {/* Floating Info Card 2: Conceptual Clarity Index (Bottom Right) */}
-            <div className="absolute -bottom-6 -right-4 sm:-right-8 p-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-xl animate-float-delayed z-20 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2v20" />
-                  <path d="m17 5-5-3-5 3" />
-                  <path d="m17 19-5 3-5-3" />
-                  <path d="M2 12h20" />
-                  <path d="m5 7-3 5 3 5" />
-                  <path d="m19 7 3 5-3 5" />
-                </svg>
-              </div>
-              <div>
-                <div className="flex items-center gap-1">
-                  <p className="text-xs font-bold text-slate-900">Concept-First Focus</p>
-                  <span className="text-[9px] text-slate-400 italic">(Curriculum Aligned)</span>
-                </div>
-                <p className="text-[10px] text-slate-500">CBSE · ICSE · IGCSE Boards</p>
               </div>
             </div>
 

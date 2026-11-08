@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BUSINESS_PHONE, BUSINESS_EMAIL, BUSINESS_LOCATION, BRAND_CONFIG } from '../config/constants';
+import { BUSINESS_PHONE, BUSINESS_PHONE_RAW, BUSINESS_EMAIL, BUSINESS_LOCATION, BRAND_CONFIG } from '../config/constants';
 import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 
 export default function ContactSection() {
@@ -76,11 +76,14 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Business Phone (Placeholder)
+                    Phone
                   </span>
-                  <p className="font-heading font-bold text-slate-900 text-sm">
+                  <a
+                    href={`tel:${BUSINESS_PHONE_RAW}`}
+                    className="font-heading font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors"
+                  >
                     {BUSINESS_PHONE}
-                  </p>
+                  </a>
                   <p className="text-[11px] text-slate-500">
                     Mon–Sat: 9:00 AM – 8:00 PM IST
                   </p>
@@ -97,11 +100,14 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Admissions Email (Placeholder)
+                    Admissions Email
                   </span>
-                  <p className="font-heading font-bold text-slate-900 text-sm break-all">
+                  <a
+                    href={`mailto:${BUSINESS_EMAIL}`}
+                    className="font-heading font-bold text-slate-900 text-sm break-all hover:text-indigo-600 transition-colors"
+                  >
                     {BUSINESS_EMAIL}
-                  </p>
+                  </a>
                   <p className="text-[11px] text-slate-500">
                     Response typically within 2 hours
                   </p>

@@ -6,45 +6,79 @@
 export const PROGRAMS_DATA = [
   {
     id: "prog-1",
-    title: "Middle School Foundation Program",
+    title: "Mathematics – Foundation Builder",
     gradeRange: "Grades 6–8",
     grades: ["6", "7", "8"],
-    curriculums: ["CBSE", "ICSE", "IGCSE", "Other"],
-    subjects: ["Mathematics", "Science"],
+    curriculums: ["CBSE", "ICSE", "IGCSE"],
+    subjects: ["Mathematics"],
     format: "Live Interactive (Max 6 Students or 1-on-1)",
     duration: "Academic Year Batch",
-    description: "Build rock-solid arithmetic, pre-algebra, and fundamental scientific reasoning before high school. Focuses on mental math and inquiry-based science.",
-    highlights: ["First-principles conceptual approach", "Weekly analytical quizzes", "Visual whiteboard demonstrations"],
+    description: "Build a strong mathematical foundation through conceptual learning, logical reasoning, and problem-solving. Develop confidence in arithmetic, fractions, decimals, percentages, algebra, geometry, and real-world mathematical applications.",
+    highlights: [
+      "First-principles conceptual understanding",
+      "Mental math and calculation techniques",
+      "Step-by-step problem-solving strategies",
+      "Weekly practice worksheets and analytical quizzes"
+    ],
     thumbnail: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
     badge: "Foundation Builder"
   },
   {
-    id: "prog-2",
-    title: "Grade 9–10 Board Mastery: Mathematics",
-    gradeRange: "Grades 9–10",
-    grades: ["9", "10"],
-    curriculums: ["CBSE", "ICSE"],
-    subjects: ["Mathematics"],
-    format: "3 Sessions/Week · Live Problem Solving",
-    duration: "Full Syllabus + Revision Series",
-    description: "Deep dive into quadratic equations, coordinate geometry, trigonometry, and surface areas with step-by-step proofs and board-style step marking.",
-    highlights: ["NCERT / Selina exemplary problem sets", "Step-by-step board answer writing", "Formula derivation workshops"],
-    thumbnail: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
-    badge: "Board Prep"
+    id: "prog-1-science",
+    title: "Science – Concept Explorer",
+    gradeRange: "Grades 6–8",
+    grades: ["6", "7", "8"],
+    curriculums: ["CBSE", "ICSE", "IGCSE"],
+    subjects: ["Science"],
+    format: "Live Interactive (Max 6 Students or 1-on-1)",
+    duration: "Academic Year Batch",
+    description: "Make science exciting through curiosity-driven learning, practical examples, and clear conceptual explanations. Explore Physics, Chemistry, and Biology while developing scientific thinking and understanding how the world works.",
+    highlights: [
+      "Concept-based learning across Physics, Chemistry & Biology",
+      "Real-world examples and practical demonstrations",
+      "Visual learning through diagrams and interactive explanations",
+      "Scientific reasoning and application-based quizzes"
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+    badge: "Concept Explorer"
   },
   {
-    id: "prog-3",
-    title: "Grade 9–10 Science: Physics & Chemistry Focus",
+    id: "prog-2",
+    title: "Grade 9–10 Mathematics – Board Mastery",
     gradeRange: "Grades 9–10",
     grades: ["9", "10"],
     curriculums: ["CBSE", "ICSE", "IGCSE"],
-    subjects: ["Physics", "Science"],
-    format: "Live Interactive Interactive Lab Demonstrations",
+    subjects: ["Mathematics"],
+    format: "3 Sessions/Week · Live Problem Solving",
+    duration: "Full Syllabus + Revision Series",
+    description: "Master essential mathematical concepts through structured problem-solving, logical reasoning, and exam-focused practice. Build confidence in algebra, geometry, trigonometry, coordinate geometry, statistics, and mensuration with step-by-step explanations and board-oriented preparation.",
+    highlights: [
+      "Conceptual mastery of advanced mathematical topics",
+      "Step-by-step problem-solving and proof techniques",
+      "Board-style questions and previous-year paper practice",
+      "Formula application and exam-oriented revision"
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    badge: "Board Mastery"
+  },
+  {
+    id: "prog-3",
+    title: "Grade 9–10 Physics – Concept & Application Mastery",
+    gradeRange: "Grades 9–10",
+    grades: ["9", "10"],
+    curriculums: ["CBSE", "ICSE", "IGCSE"],
+    subjects: ["Physics"],
+    format: "Live Interactive Physics Demonstrations",
     duration: "Comprehensive 10-Month Course",
-    description: "Master optics, electricity, chemical reactions, and periodic trends through interactive simulations and real-life scientific case studies.",
-    highlights: ["Digital PhET physics simulations", "Numerical problem solving clinics", "Concept maps for rapid revision"],
-    thumbnail: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
-    badge: "Popular Course"
+    description: "Understand the fundamental laws of Physics through visual explanations, real-world applications, and numerical problem-solving. Explore motion, force, gravitation, work and energy, light, sound, electricity, and magnetism while developing strong analytical and scientific reasoning skills.",
+    highlights: [
+      "Visual and conceptual understanding of Physics principles",
+      "Numerical problem-solving and formula application",
+      "Real-world experiments and interactive simulations",
+      "Board-focused practice, diagrams, and structured answers"
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80",
+    badge: "Physics Mastery"
   },
   {
     id: "prog-4",
@@ -57,7 +91,7 @@ export const PROGRAMS_DATA = [
     duration: "Deep Conceptual Syllabus Track",
     description: "Rigorous treatment of Newtonian mechanics, electrostatics, electromagnetic induction, wave optics, and modern physics with deep mathematical rigor.",
     highlights: ["Calculus-based physical derivations", "Multi-concept numerical drills", "Previous 10-year board paper deep dives"],
-    thumbnail: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
     badge: "Senior Secondary"
   },
   {
@@ -65,7 +99,7 @@ export const PROGRAMS_DATA = [
     title: "Grade 11–12 Advanced Higher Mathematics",
     gradeRange: "Grades 11–12",
     grades: ["11", "12"],
-    curriculums: ["CBSE", "ICSE", "IGCSE", "Other"],
+    curriculums: ["CBSE", "ICSE", "IGCSE", "USA Curriculum", "Other State Boards"],
     subjects: ["Mathematics"],
     format: "Live Small Cohort or Personalized 1:1",
     duration: "Complete Board & Analytical Foundation",
@@ -76,44 +110,21 @@ export const PROGRAMS_DATA = [
   },
   {
     id: "prog-6",
-    title: "Cambridge IGCSE Extended Math & Physics",
-    gradeRange: "Grades 9–10",
-    grades: ["9", "10"],
-    curriculums: ["IGCSE"],
-    subjects: ["Mathematics", "Physics"],
-    format: "Cambridge Assessment Syllabus Aligned",
-    duration: "Targeted Two-Year Syllabus Track",
-    description: "Specially tailored for Cambridge IGCSE (0580/0625) learners. Focuses on command words, structured past paper walkthroughs, and investigative methods.",
-    highlights: ["Paper 2 & Paper 4 past paper walkthroughs", "Cambridge mark-scheme insights", "International standard problem solving"],
-    thumbnail: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
-    badge: "Cambridge IGCSE"
-  },
-  {
-    id: "prog-7",
-    title: "Secondary Social Studies: History, Civics & Geography",
-    gradeRange: "Grades 6–10",
-    grades: ["6", "7", "8", "9", "10"],
-    curriculums: ["CBSE", "ICSE"],
-    subjects: ["Social Studies"],
-    format: "Storytelling & Map-Work Sessions",
-    duration: "Term Batch with Answer-Structuring",
-    description: "Transform Social Studies from rote memorization into engaging historical analysis, geographical map-skills, and constitutional awareness.",
-    highlights: ["Narrative timeline visualizations", "Interactive topographic map drills", "Point-wise structured answer frameworks"],
-    thumbnail: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
-    badge: "Humanities & Maps"
-  },
-  {
-    id: "prog-8",
-    title: "1-on-1 Personalized Fast-Track Mentorship",
-    gradeRange: "Grades 6–12 (Custom)",
-    grades: ["6", "7", "8", "9", "10", "11", "12"],
-    curriculums: ["CBSE", "ICSE", "IGCSE", "Other"],
-    subjects: ["Mathematics", "Physics", "Science", "Social Studies"],
-    format: "Dedicated 1-on-1 Dedicated Tutor",
-    duration: "Flexible Scheduling",
-    description: "Fully customized pace, topic selection, and schedule designed around the student's specific academic strengths, weak areas, and school test calendar.",
-    highlights: ["Custom diagnostic assessment", "Individual study plan & pacing", "Flexible weekend or evening slots"],
-    thumbnail: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
-    badge: "1-on-1 Exclusive"
+    title: "Grade 11–12 Senior Secondary Biology – Botany & Zoology",
+    gradeRange: "Grades 11–12",
+    grades: ["11", "12"],
+    curriculums: ["CBSE", "ICSE", "IGCSE"],
+    subjects: ["Biology"],
+    format: "Live Interactive Biology Sessions & Diagram-Based Learning",
+    duration: "Full Syllabus Board Preparation Track",
+    description: "Develop a deep understanding of biological sciences through detailed conceptual learning, visual explanations, and application-based teaching. Explore plant physiology, genetics, ecology, human physiology, reproduction, evolution, and animal diversity with a strong focus on scientific understanding and board examination preparation.",
+    highlights: [
+      "In-depth Botany and Zoology concept mastery",
+      "Detailed diagrams, biological processes, and visual explanations",
+      "NCERT-focused learning and important topic analysis",
+      "Previous-year questions and board-oriented exam preparation"
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80",
+    badge: "Biology Stream"
   }
 ];

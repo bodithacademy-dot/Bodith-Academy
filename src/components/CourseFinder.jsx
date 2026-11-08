@@ -6,31 +6,28 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
   const [selectedCurriculum, setSelectedCurriculum] = useState(selectedFilters.curriculum || '');
   const [selectedSubject, setSelectedSubject] = useState(selectedFilters.subject || '');
 
-  // Dependent subject logic: Grades 11-12 specialize in Math and Physics; Grades 6-10 have Science and Social Studies
+  // Dependent subject logic: Grades 11-12 specialize in Math, Physics, and Biology; Grades 9-10 have Math & Physics; Grades 6-8 have Math & Science
   const availableSubjects = useMemo(() => {
     const numGrade = parseInt(selectedGrade, 10);
-    
+
     if (numGrade >= 11) {
       return [
         { id: "Mathematics", label: "Higher Mathematics" },
         { id: "Physics", label: "Senior Secondary Physics" },
+        { id: "Biology", label: "Biology – Botany & Zoology" },
         { id: "All", label: "All Senior Stream Subjects" }
       ];
     } else if (numGrade >= 9) {
       return [
-        { id: "Mathematics", label: "Mathematics (Board Prep)" },
+        { id: "Mathematics", label: "Mathematics" },
         { id: "Physics", label: "Physics" },
-        { id: "Science", label: "General Science (Physics & Chem)" },
-        { id: "Social Studies", label: "Social Studies" },
         { id: "All", label: "All Subjects" }
       ];
     } else {
       // Grades 6-8 or unselected
       return [
         { id: "Mathematics", label: "Foundation Mathematics" },
-        { id: "Science", label: "Integrated Science" },
-        { id: "Social Studies", label: "Social Studies" },
-        { id: "Physics", label: "Introductory Physics (ICSE)" },
+        { id: "Science", label: "Science" },
         { id: "All", label: "All Available Subjects" }
       ];
     }
@@ -41,7 +38,10 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
     setSelectedGrade(val);
     // Reset subject if currently chosen subject isn't suitable
     const num = parseInt(val, 10);
-    if (num >= 11 && (selectedSubject === 'Social Studies' || selectedSubject === 'Science')) {
+    if (num >= 9 && selectedSubject === 'Science') {
+      setSelectedSubject('');
+    }
+    if (selectedSubject === 'Social Studies') {
       setSelectedSubject('');
     }
   };
@@ -72,7 +72,7 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
     <section id="course-finder" className="relative -mt-10 sm:-mt-14 z-30 mb-16">
       <div className="container-custom">
         <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-6 md:p-8 backdrop-blur-md">
-          
+
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
             <div>
               <div className="inline-flex items-center gap-2 text-indigo-600 text-xs font-bold uppercase tracking-wider mb-1">
@@ -92,7 +92,7 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
           </div>
 
           <form onSubmit={handleSearch} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-            
+
             {/* Dropdown 1: Grade */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="finder-grade" className="text-xs font-bold text-slate-700 uppercase tracking-wide">
@@ -114,11 +114,11 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
                   </optgroup>
                   <optgroup label="Secondary Board Preparation">
                     <option value="9">Grade 9</option>
-                    <option value="10">Grade 10 (Board Exam)</option>
+                    <option value="10">Grade 10</option>
                   </optgroup>
                   <optgroup label="Senior Secondary Advanced">
                     <option value="11">Grade 11</option>
-                    <option value="12">Grade 12 (Board Exam)</option>
+                    <option value="12">Grade 12</option>
                   </optgroup>
                 </select>
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">

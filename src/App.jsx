@@ -23,9 +23,9 @@ export default function App() {
     subject: ''
   });
 
-  // Track prefilled program or teacher when "Enquire Now" is clicked on a card
+  // Track prefilled program when "Book Demo" is clicked on a card
   const [prefilledProgram, setPrefilledProgram] = useState(null);
-  const [prefilledTeacher, setPrefilledTeacher] = useState(null);
+  const [prefilledTeacher] = useState(null);
 
   // Handle when user clicks "View Courses" on a subject card
   const handleSelectSubjectFilter = (subjectName) => {
@@ -36,8 +36,7 @@ export default function App() {
   };
 
   // Handle when user clicks "Enquire / Book Demo" on a program card
-  const handleSelectProgramForDemo = (program) => {
-    setPrefilledProgram(program);
+  const handleSelectProgramForDemo = (program) => {    setPrefilledProgram(program);
     const demoEl = document.getElementById('book-demo');
     if (demoEl) {
       demoEl.scrollIntoView({ behavior: 'smooth' });
@@ -86,10 +85,8 @@ export default function App() {
         {/* How It Works: 4-Step Process */}
         <HowItWorks />
 
-        {/* Meet Our Teachers */}
-        <TeachersSection
-          onEnquireWithTeacher={handleSelectTeacherForDemo}
-        />
+        {/* Meet Our Subject Experts */}
+        <TeachersSection />
 
         {/* About the Academy Platform */}
         <AboutSection />

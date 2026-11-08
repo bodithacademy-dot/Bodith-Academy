@@ -11,15 +11,15 @@ export const BRAND_CONFIG = {
   ESTABLISHED_NOTE: "Concept-First Academic Mentorship",
 };
 
-// Configurable Business Contact Information (Placeholders clearly marked)
-export const BUSINESS_PHONE = "+91 98765 43210"; // Placeholder: Replace with registered business number
-export const BUSINESS_PHONE_RAW = "919876543210"; 
-export const BUSINESS_EMAIL = "admissions@edunexa-tutoring.example.com"; // Placeholder: Replace with active admissions inbox
-export const BUSINESS_LOCATION = "Bengaluru, Karnataka, India (Online Live Classes Nationwide & International)"; // Placeholder: Service region
+// Business Contact Information
+export const BUSINESS_PHONE = "+91 95422 35313";
+export const BUSINESS_PHONE_RAW = "919542235313";
+export const BUSINESS_EMAIL = "mallagundlaprakash@gmail.com";
+export const BUSINESS_LOCATION = "Online Live Classes – Nationwide & International (India-Based Tutors)";
 
-// Configurable WhatsApp Integration Number
-// International format without +, spaces, or punctuation as per prompt instructions
-export const WHATSAPP_NUMBER = "919876543210"; // Placeholder: Client WhatsApp Business number
+// WhatsApp Integration Number
+// International format without +, spaces, or punctuation
+export const WHATSAPP_NUMBER = "919542235313"; // WhatsApp Business number
 
 // Default prefilled message template
 export const DEFAULT_WHATSAPP_MESSAGE = 
@@ -35,10 +35,11 @@ export const SOCIAL_LINKS = {
 
 // Curriculum Options
 export const CURRICULA = [
-  { id: "CBSE", name: "CBSE", label: "Central Board (CBSE)" },
-  { id: "ICSE", name: "ICSE / ISC", label: "ICSE / ISC Board" },
-  { id: "IGCSE", name: "IGCSE / Cambridge", label: "Cambridge IGCSE / A-Levels" },
-  { id: "Other", name: "State / Other", label: "State Board / Other Curricula" }
+  { id: "Central Board (CBSE)", name: "Central Board (CBSE)", label: "Central Board (CBSE)" },
+  { id: "ICSE", name: "ICSE", label: "ICSE" },
+  { id: "IGCSE", name: "IGCSE", label: "IGCSE" },
+  { id: "USA Curriculum", name: "USA Curriculum", label: "USA Curriculum" },
+  { id: "Other State Boards", name: "Other State Boards", label: "Other State Boards" }
 ];
 
 // Grade Tiers & Mapping

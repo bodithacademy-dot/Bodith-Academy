@@ -9,7 +9,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
     mobile: '',
     email: '',
     grade: prefilledProgram?.grades?.[0] || '10',
-    curriculum: prefilledProgram?.curriculums?.[0] || 'CBSE',
+    curriculum: prefilledProgram?.curriculums?.[0] || 'Central Board (CBSE)',
     subject: prefilledProgram?.subjects?.[0] || 'Mathematics',
     preferredDate: '',
     preferredTime: 'Evening (5:00 PM – 7:00 PM)',
@@ -46,11 +46,11 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
   const availableSubjects = useMemo(() => {
     const numGrade = parseInt(formData.grade, 10);
     if (numGrade >= 11) {
-      return ['Mathematics', 'Physics', 'Combined PCM Stream'];
+      return ['Mathematics', 'Physics', 'Biology (Botany & Zoology)'];
     } else if (numGrade >= 9) {
-      return ['Mathematics', 'Physics', 'Science (Chem/Bio)', 'Social Studies'];
+      return ['Mathematics', 'Physics'];
     } else {
-      return ['Mathematics', 'Science', 'Social Studies', 'Introductory Physics'];
+      return ['Mathematics', 'Science'];
     }
   }, [formData.grade]);
 
@@ -146,7 +146,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
       mobile: '',
       email: '',
       grade: '10',
-      curriculum: 'CBSE',
+      curriculum: 'Central Board (CBSE)',
       subject: 'Mathematics',
       preferredDate: '',
       preferredTime: 'Evening (5:00 PM – 7:00 PM)',

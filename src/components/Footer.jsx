@@ -1,5 +1,5 @@
 import React from 'react';
-import { BRAND_CONFIG, NAV_LINKS, BUSINESS_PHONE, BUSINESS_EMAIL, SOCIAL_LINKS } from '../config/constants';
+import { BRAND_CONFIG, NAV_LINKS, BUSINESS_PHONE, BUSINESS_PHONE_RAW, BUSINESS_EMAIL, SOCIAL_LINKS } from '../config/constants';
 import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 
 export default function Footer() {
@@ -102,11 +102,11 @@ export default function Footer() {
             <div className="space-y-3 text-xs">
               <p>
                 <span className="text-slate-500 block">Phone Support:</span>
-                <span className="text-slate-200 font-semibold">{BUSINESS_PHONE}</span>
+                <a href={`tel:${BUSINESS_PHONE_RAW}`} className="text-slate-200 font-semibold hover:text-indigo-400 transition-colors">{BUSINESS_PHONE}</a>
               </p>
               <p>
                 <span className="text-slate-500 block">Email Inquiries:</span>
-                <span className="text-slate-200 font-semibold break-all">{BUSINESS_EMAIL}</span>
+                <a href={`mailto:${BUSINESS_EMAIL}`} className="text-slate-200 font-semibold break-all hover:text-indigo-400 transition-colors">{BUSINESS_EMAIL}</a>
               </p>
               <p>
                 <span className="text-slate-500 block">Class Timing Hours:</span>

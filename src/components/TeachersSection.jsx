@@ -1,125 +1,236 @@
 import React from 'react';
-import { TEACHERS_DATA } from '../data/teachers';
-import { buildTeacherWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
+import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 
-export default function TeachersSection({ onEnquireWithTeacher }) {
-  const handleWhatsAppTeacher = (teacher) => {
-    const url = buildTeacherWhatsAppUrl(teacher);
+const SUBJECT_EXPERTS = [
+  {
+    id: "math",
+    subject: "Mathematics",
+    grades: "Grades 6–12",
+    tagline: "Logic, concepts & problem-solving",
+    description:
+      "Experienced mathematics educators specialising in conceptual clarity, logical reasoning, problem-solving, and board examination preparation.",
+    color: "indigo",
+    icon: (
+      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 7h16M4 12h8m-8 5h16" />
+        <circle cx="17" cy="17" r="3" />
+        <path d="M19.5 14.5 17 17" />
+      </svg>
+    ),
+    enquiryMsg: "Hello EduNexa! I would like to enquire about your Mathematics tuition program for Grades 6–12. Please share batch details and teacher information."
+  },
+  {
+    id: "physics",
+    subject: "Physics",
+    grades: "Grades 9–12",
+    tagline: "Scientific principles & numericals",
+    description:
+      "Qualified physics educators focused on building strong scientific fundamentals through conceptual explanations, numerical problem-solving, and practical applications.",
+    color: "violet",
+    icon: (
+      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+      </svg>
+    ),
+    enquiryMsg: "Hello EduNexa! I would like to enquire about your Physics tuition program for Grades 9–12. Please share batch timings and program details."
+  },
+  {
+    id: "science",
+    subject: "Science",
+    grades: "Grades 6–10",
+    tagline: "Physics, Chemistry & Biology",
+    description:
+      "Dedicated science educators covering fundamental concepts in Physics, Chemistry, and Biology through interactive explanations and practical learning.",
+    color: "emerald",
+    icon: (
+      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18" />
+      </svg>
+    ),
+    enquiryMsg: "Hello EduNexa! I would like to enquire about your Science tuition program (Physics, Chemistry & Biology) for Grades 6–10. Please share details."
+  },
+  {
+    id: "biology",
+    subject: "Biology",
+    grades: "Grades 11–12",
+    tagline: "Botany & Zoology",
+    description:
+      "Specialised biology educators covering Botany and Zoology with detailed explanations, biological diagrams, scientific concepts, and examination-focused preparation.",
+    color: "teal",
+    icon: (
+      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z" />
+        <path d="M12 10c0 0 2-3 5-3" />
+        <path d="M12 14c0 0-2 2-5 2" />
+        <line x1="12" y1="10" x2="12" y2="22" />
+      </svg>
+    ),
+    enquiryMsg: "Hello EduNexa! I would like to enquire about your Biology (Botany & Zoology) tuition program for Grades 11–12. Please share batch details."
+  }
+];
+
+// Color theme map per subject
+const COLOR_THEME = {
+  indigo: {
+    bg: "bg-indigo-50",
+    border: "border-indigo-100",
+    icon: "text-indigo-600",
+    iconBg: "bg-indigo-100 group-hover:bg-indigo-600",
+    iconHover: "group-hover:text-white",
+    badge: "bg-indigo-600 text-white",
+    pill: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    dot: "bg-indigo-500",
+    btn: "hover:bg-indigo-600 hover:border-indigo-600"
+  },
+  violet: {
+    bg: "bg-violet-50",
+    border: "border-violet-100",
+    icon: "text-violet-600",
+    iconBg: "bg-violet-100 group-hover:bg-violet-600",
+    iconHover: "group-hover:text-white",
+    badge: "bg-violet-600 text-white",
+    pill: "bg-violet-50 text-violet-700 border-violet-200",
+    dot: "bg-violet-500",
+    btn: "hover:bg-violet-600 hover:border-violet-600"
+  },
+  emerald: {
+    bg: "bg-emerald-50",
+    border: "border-emerald-100",
+    icon: "text-emerald-600",
+    iconBg: "bg-emerald-100 group-hover:bg-emerald-600",
+    iconHover: "group-hover:text-white",
+    badge: "bg-emerald-600 text-white",
+    pill: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    dot: "bg-emerald-500",
+    btn: "hover:bg-emerald-600 hover:border-emerald-600"
+  },
+  teal: {
+    bg: "bg-teal-50",
+    border: "border-teal-100",
+    icon: "text-teal-600",
+    iconBg: "bg-teal-100 group-hover:bg-teal-600",
+    iconHover: "group-hover:text-white",
+    badge: "bg-teal-600 text-white",
+    pill: "bg-teal-50 text-teal-700 border-teal-200",
+    dot: "bg-teal-500",
+    btn: "hover:bg-teal-600 hover:border-teal-600"
+  }
+};
+
+export default function TeachersSection() {
+  const handleEnquire = (expert) => {
+    const url = buildWhatsAppUrl(expert.enquiryMsg);
     openWhatsAppChat(url);
   };
 
   return (
     <section id="teachers" className="py-20 bg-[#FAF9F5] border-b border-slate-200/60">
       <div className="container-custom">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <span className="section-tag">Senior Academic Faculty</span>
-            <h2 className="section-title">
-              Meet Our Expert Teachers
-            </h2>
-            <p className="section-description">
-              Experienced, passionate educators specialized in board preparation, high school science, and analytical mathematics.
-            </p>
-          </div>
 
-          <div className="text-xs text-slate-500 bg-white border border-slate-200/80 px-3.5 py-2 rounded-xl self-start md:self-end">
-            <span className="font-semibold text-slate-700">Notice:</span> Sample faculty profiles shown for demonstration
-          </div>
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <span className="section-tag">Our Faculty</span>
+          <h2 className="section-title">Our Subject Experts</h2>
+          <p className="section-description mx-auto">
+            Experienced educators. Personalised learning. Stronger foundations. Our dedicated subject experts provide
+            concept-based teaching and structured academic support to help every student achieve their learning goals.
+          </p>
         </div>
 
-        {/* Teachers Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TEACHERS_DATA.map((teacher) => (
-            <div
-              key={teacher.id}
-              className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group hover:-translate-y-1"
-            >
-              {/* Educator Photo */}
-              <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                <img
-                  src={teacher.photo}
-                  alt={teacher.name}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
+        {/* Subject Expert Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {SUBJECT_EXPERTS.map((expert) => {
+            const theme = COLOR_THEME[expert.color];
+            return (
+              <div
+                key={expert.id}
+                className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col overflow-hidden"
+              >
+                {/* Card Top Accent Bar */}
+                <div className={`h-1.5 w-full ${theme.dot}`} />
 
-                <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md text-[11px] font-bold text-white bg-slate-900/80 backdrop-blur-sm">
-                  {teacher.grades}
-                </div>
+                {/* Card Body */}
+                <div className="p-7 flex flex-col flex-1">
 
-                {teacher.isPlaceholder && (
-                  <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-500/90 text-white backdrop-blur-sm">
-                    Demo Profile
-                  </div>
-                )}
-              </div>
-
-              {/* Profile Details */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-xs font-bold text-indigo-600 uppercase tracking-wide mb-1 block">
-                    {teacher.roleBadge}
-                  </span>
-                  <h3 className="font-heading text-xl font-bold text-slate-900 mb-1">
-                    {teacher.name}
-                  </h3>
-
-                  <div className="space-y-1 mb-4 text-xs text-slate-600">
-                    <p className="font-semibold text-slate-800 flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 text-indigo-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                      </svg>
-                      <span>{teacher.qualifications}</span>
-                    </p>
-                    <p className="text-slate-500 flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      <span>{teacher.experience}</span>
-                    </p>
+                  {/* Icon + Available Badge Row */}
+                  <div className="flex items-start justify-between mb-6">
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-colors duration-300 ${theme.iconBg} ${theme.icon} ${theme.iconHover}`}>
+                      {expert.icon}
+                    </div>
+                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1.5 ${theme.badge}`}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse inline-block" />
+                      Available
+                    </span>
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                    {teacher.bio}
+                  {/* Subject Title */}
+                  <div className="mb-1">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+                      Expert Faculty
+                    </p>
+                    <h3 className="font-heading text-2xl font-extrabold text-slate-900 group-hover:text-slate-800 transition-colors">
+                      {expert.subject}
+                    </h3>
+                  </div>
+
+                  {/* Tagline */}
+                  <p className={`text-xs font-semibold mb-4 ${theme.icon}`}>
+                    {expert.tagline}
                   </p>
 
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-700 mb-5">
-                    <span className="font-bold text-slate-900">Key Focus: </span>
-                    {teacher.teachingFocus}
+                  {/* Description */}
+                  <p className="text-sm text-slate-600 leading-relaxed flex-1 mb-6">
+                    {expert.description}
+                  </p>
+
+                  {/* Grades Pill */}
+                  <div className={`inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full border text-xs font-bold mb-6 ${theme.pill}`}>
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    {expert.grades}
                   </div>
-                </div>
 
-                {/* Enquire CTA */}
-                <div className="pt-3 border-t border-slate-100 flex gap-2">
+                  {/* Enquire CTA */}
                   <button
                     type="button"
-                    onClick={() => onEnquireWithTeacher(teacher)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-all text-center"
+                    onClick={() => handleEnquire(expert)}
+                    className={`w-full py-2.5 rounded-xl border-2 border-slate-900 bg-transparent text-slate-900 text-xs font-bold tracking-wide transition-all duration-200 ${theme.btn} hover:text-white hover:border-transparent flex items-center justify-center gap-2`}
                   >
-                    Request Demo
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleWhatsAppTeacher(teacher)}
-                    className="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 transition-colors"
-                    title="Enquire on WhatsApp"
-                    aria-label={`Enquire about classes with ${teacher.name} on WhatsApp`}
-                  >
-                    <svg className="w-4 h-4 fill-emerald-600" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.796.814 3.181 0 5.768-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.748 0-3.393-.453-4.834-1.251l-5.166 1.353 1.378-5.035c-.885-1.488-1.378-3.218-1.378-5.067 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
                     </svg>
+                    Enquire on WhatsApp
                   </button>
-                </div>
 
+                </div>
               </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Trust Strip */}
+        <div className="mt-12 py-6 px-8 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 22s8-6 8-12a8 8 0 0 0-16 0c0 6 8 12 8 12z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
             </div>
-          ))}
+            <div>
+              <p className="text-sm font-bold text-slate-900">Subject-Specialist Faculty</p>
+              <p className="text-xs text-slate-500">Every subject taught by a dedicated expert with deep board knowledge</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            Currently accepting enrollments for all subjects
+          </div>
         </div>
 
       </div>

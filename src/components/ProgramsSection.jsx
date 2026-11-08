@@ -27,7 +27,12 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
 
       // 2. Course Finder Filter: Curriculum
       if (activeFinderFilters.curriculum) {
-        if (!prog.curriculums.includes(activeFinderFilters.curriculum)) {
+        const target = activeFinderFilters.curriculum.toLowerCase();
+        const matches = prog.curriculums.some((c) => {
+          const item = c.toLowerCase();
+          return item === target || item.includes(target) || target.includes(item);
+        });
+        if (!matches) {
           return false;
         }
       }
@@ -118,7 +123,9 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
               )}
               {activeFinderFilters.curriculum && (
                 <span className="bg-white px-2 py-0.5 rounded border border-indigo-200 font-semibold">
-                  {activeFinderFilters.curriculum} Board
+                  {activeFinderFilters.curriculum.toLowerCase().includes('board') || activeFinderFilters.curriculum.toLowerCase().includes('curriculum')
+                    ? activeFinderFilters.curriculum
+                    : `${activeFinderFilters.curriculum} Board`}
                 </span>
               )}
               {activeFinderFilters.subject && (

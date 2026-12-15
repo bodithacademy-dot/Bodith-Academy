@@ -1,5 +1,6 @@
 import React from 'react';
 import { BRAND_CONFIG } from '../config/constants';
+import completeLogo from '../Asserts/Artboard 1 copy-100.jpg.jpeg';
 
 export default function AboutSection() {
   return (
@@ -7,37 +8,15 @@ export default function AboutSection() {
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Image with Overlay Editorial Elements (Col 5) */}
-          <div className="lg:col-span-5 relative order-2 lg:order-1">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-[#FAF9F5] bg-slate-100">
+          {/* Left Column: Large Complete Brand Logo Showcase (Col 5) */}
+          <div className="lg:col-span-5 order-2 lg:order-1">
+            <div className="rounded-3xl bg-white border border-slate-200/80 shadow-2xl p-6 sm:p-10 flex items-center justify-center min-h-[320px] sm:min-h-[400px]">
               <img
-                src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80"
-                alt="Teacher explaining physics and mathematical concepts on interactive tablet"
-                className="w-full h-[460px] object-cover object-center"
+                src={completeLogo}
+                alt={`${BRAND_CONFIG.BRAND_NAME} — ${BRAND_CONFIG.TAGLINE}`}
+                className="w-full h-auto object-contain"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent pointer-events-none" />
-
-              {/* Bottom Quote Inside Image */}
-              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/80 shadow-lg">
-                <p className="text-xs font-semibold text-slate-800 italic mb-1">
-                  "When a student understands *why* a formula works, fear turns into curiosity."
-                </p>
-                <p className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider">
-                  — EduNexa Academic Philosophy
-                </p>
-              </div>
-            </div>
-
-            {/* Subtle Floating Stat Card */}
-            <div className="absolute -top-4 -right-4 p-4 rounded-xl bg-[#FAF9F5] border border-slate-200/90 shadow-xl hidden sm:flex items-center gap-3 max-w-[220px]">
-              <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">
-                1:6
-              </div>
-              <div className="text-[11px] text-slate-600">
-                <span className="font-bold text-slate-900 block">Strict Cohort Cap</span>
-                Ensures genuine two-way classroom dialogue
-              </div>
             </div>
           </div>
 
@@ -55,10 +34,10 @@ export default function AboutSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8 w-full">
               
               <div className="p-4 rounded-xl bg-[#FAF9F5] border border-slate-200/80">
-                <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm mb-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#EEF2F7] text-[#172B4D] flex items-center justify-center font-bold text-sm mb-2.5">
                   1
                 </div>
-                <h4 className="font-heading font-bold text-sm text-slate-900 mb-1">
+                <h4 className="font-heading font-bold text-sm text-[#172B4D] mb-1">
                   Conceptual Understanding
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -67,10 +46,10 @@ export default function AboutSection() {
               </div>
 
               <div className="p-4 rounded-xl bg-[#FAF9F5] border border-slate-200/80">
-                <div className="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center font-bold text-sm mb-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#FFF4E8] text-[#D97212] flex items-center justify-center font-bold text-sm mb-2.5">
                   2
                 </div>
-                <h4 className="font-heading font-bold text-sm text-slate-900 mb-1">
+                <h4 className="font-heading font-bold text-sm text-[#172B4D] mb-1">
                   Student-Centered Pacing
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -82,7 +61,7 @@ export default function AboutSection() {
                 <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mb-2.5">
                   3
                 </div>
-                <h4 className="font-heading font-bold text-sm text-slate-900 mb-1">
+                <h4 className="font-heading font-bold text-sm text-[#172B4D] mb-1">
                   Board Marking Precision
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -94,7 +73,7 @@ export default function AboutSection() {
                 <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm mb-2.5">
                   4
                 </div>
-                <h4 className="font-heading font-bold text-sm text-slate-900 mb-1">
+                <h4 className="font-heading font-bold text-sm text-[#172B4D] mb-1">
                   Active Parent Partnership
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { BRAND_CONFIG, NAV_LINKS, BUSINESS_PHONE, BUSINESS_PHONE_RAW, BUSINESS_EMAIL, SOCIAL_LINKS } from '../config/constants';
 import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
+import brandLogo from '../Asserts/Artboard 1 copy-100.jpg.jpeg';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,28 +14,23 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0A0F1D] text-slate-400 pt-16 pb-12 border-t border-slate-800">
+    <footer className="bg-[#172B4D] text-slate-300 pt-16 pb-12 border-t border-[#244270]">
       <div className="container-custom">
         
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#244270]">
           
           {/* Col 1 & 2: Brand Info */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-                  <path d="M6 6h10" />
-                  <path d="M6 10h10" />
-                </svg>
-              </div>
-              <span className="font-heading font-extrabold text-2xl text-white tracking-tight">
-                {BRAND_CONFIG.BRAND_NAME}
-              </span>
+            <div className="inline-block bg-white rounded-2xl px-5 py-3.5 shadow-lg mb-5">
+              <img
+                src={brandLogo}
+                alt={`${BRAND_CONFIG.BRAND_NAME} — ${BRAND_CONFIG.TAGLINE}`}
+                className="h-20 sm:h-24 w-auto object-contain"
+              />
             </div>
 
-            <p className="text-sm text-slate-400 mb-6 max-w-sm leading-relaxed">
+            <p className="text-sm text-slate-300 mb-6 max-w-sm leading-relaxed">
               Premium online tutoring dedicated to Grades 6–12 across CBSE, ICSE, and Cambridge IGCSE curricula. Cultivating strong conceptual fundamentals, independent problem-solving skills, and academic confidence.
             </p>
 
@@ -60,7 +56,7 @@ export default function Footer() {
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="hover:text-indigo-400 transition-colors"
+                    className="hover:text-[#F28C28] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -101,22 +97,22 @@ export default function Footer() {
             </h4>
             <div className="space-y-3 text-xs">
               <p>
-                <span className="text-slate-500 block">Phone Support:</span>
-                <a href={`tel:${BUSINESS_PHONE_RAW}`} className="text-slate-200 font-semibold hover:text-indigo-400 transition-colors">{BUSINESS_PHONE}</a>
+                <span className="text-slate-400 block">Phone Support:</span>
+                <a href={`tel:${BUSINESS_PHONE_RAW}`} className="text-white font-semibold hover:text-[#F28C28] transition-colors">{BUSINESS_PHONE}</a>
               </p>
               <p>
-                <span className="text-slate-500 block">Email Inquiries:</span>
-                <a href={`mailto:${BUSINESS_EMAIL}`} className="text-slate-200 font-semibold break-all hover:text-indigo-400 transition-colors">{BUSINESS_EMAIL}</a>
+                <span className="text-slate-400 block">Email Inquiries:</span>
+                <a href={`mailto:${BUSINESS_EMAIL}`} className="text-white font-semibold break-all hover:text-[#F28C28] transition-colors">{BUSINESS_EMAIL}</a>
               </p>
               <p>
-                <span className="text-slate-500 block">Class Timing Hours:</span>
-                <span className="text-slate-300">Mon–Sat: 10:00 AM – 9:00 PM IST</span>
+                <span className="text-slate-400 block">Class Timing Hours:</span>
+                <span className="text-slate-200">Mon–Sat: 10:00 AM – 9:00 PM IST</span>
               </p>
               <div className="pt-2">
                 <a
                   href="#book-demo"
                   onClick={(e) => handleNavClick(e, '#book-demo')}
-                  className="text-xs font-bold text-indigo-400 hover:text-indigo-300 underline"
+                  className="text-xs font-bold text-[#F28C28] hover:text-[#FBB374] underline"
                 >
                   Book 45-Min Free Demo Class →
                 </a>
@@ -129,7 +125,7 @@ export default function Footer() {
         {/* Bottom Legal & Copyright Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © {currentYear} {BRAND_CONFIG.BRAND_NAME} Academic Tutoring. All rights reserved.
+            © {currentYear} {BRAND_CONFIG.BRAND_NAME} — {BRAND_CONFIG.TAGLINE}. All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">

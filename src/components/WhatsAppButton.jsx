@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
       
       {/* Floating Tooltip Bubble */}
       <div
-        className={`hidden sm:flex items-center gap-2 py-2 px-3.5 rounded-full bg-slate-900/95 text-white text-xs font-semibold shadow-2xl backdrop-blur-md border border-slate-700/60 transition-all duration-300 pointer-events-none ${
+        className={`hidden sm:flex items-center gap-2 py-2 px-3.5 rounded-full bg-[#172B4D]/95 text-white text-xs font-semibold shadow-2xl backdrop-blur-md border border-[#F28C28]/40 transition-all duration-300 pointer-events-none ${
           showTooltip ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}
       >

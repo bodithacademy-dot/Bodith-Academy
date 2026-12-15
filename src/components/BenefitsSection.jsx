@@ -6,7 +6,7 @@ const BENEFITS = [
     title: "Concept-Focused Learning",
     description: "We dismantle the habit of rote formula cramming. Every theorem, chemical reaction, and physical law is taught from first principles with intuitive visual proofs.",
     icon: (
-      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
       </svg>
     ),
@@ -17,7 +17,7 @@ const BENEFITS = [
     title: "Personalized Guidance & Pacing",
     description: "No two students learn at identical speeds. Our micro-cohorts (max 6) allow tutors to diagnose individual conceptual gaps and adapt weekly pacing accordingly.",
     icon: (
-      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="m19 8 2 2 4-4" />
@@ -30,7 +30,7 @@ const BENEFITS = [
     title: "Interactive Online Sessions",
     description: "Live, two-way audio-video with digital stylus whiteboards, interactive PhET physics simulations, and collaborative real-time problem solving.",
     icon: (
-      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect width="18" height="12" x="3" y="4" rx="2" />
         <line x1="2" x2="22" y1="20" y2="20" />
       </svg>
@@ -42,7 +42,7 @@ const BENEFITS = [
     title: "Structured Practice & Revision",
     description: "Weekly targeted problem sets, previous 10-year board paper deep dives, and model answer frameworks that teach students exactly how examiners award marks.",
     icon: (
-      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
         <polyline points="14 2 14 8 20 8" />
         <line x1="16" x2="8" y1="13" y2="13" />
@@ -57,7 +57,7 @@ const BENEFITS = [
     title: "Dedicated Doubt-Clearing Support",
     description: "Students never have to wait for the next scheduled class to unblock difficult homework questions. Fast-response doubt resolution keeps momentum high.",
     icon: (
-      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="12" cy="12" r="10" />
         <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
         <line x1="12" x2="12.01" y1="17" y2="17" />
@@ -70,7 +70,7 @@ const BENEFITS = [
     title: "Monthly Parent-Teacher Meetings (PTM)",
     description: "Monthly scheduled PTMs to discuss each student's academic performance, learning progress, strengths, areas for improvement, and future learning plans. We ensure open communication between parents and teachers to support every student's academic growth.",
     icon: (
-      <svg className="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -106,21 +106,21 @@ export default function BenefitsSection() {
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                  <div className="w-12 h-12 rounded-xl bg-[#EEF2F7] border border-[#172B4D]/10 text-[#172B4D] flex items-center justify-center group-hover:bg-[#172B4D] group-hover:text-[#F28C28] transition-colors">
                     {item.icon}
                   </div>
-                  <span className="font-heading font-extrabold text-2xl text-slate-200 group-hover:text-indigo-200 transition-colors">
+                  <span className="font-heading font-extrabold text-2xl text-slate-200 group-hover:text-[#F28C28]/45 transition-colors">
                     {item.step}
                   </span>
                 </div>
 
                 <div className="mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B4570B] bg-[#FFF4E8] border border-[#F28C28]/25 px-2.5 py-0.5 rounded">
                     {item.badge}
                   </span>
                 </div>
 
-                <h3 className="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
+                <h3 className="font-heading text-xl font-bold text-[#172B4D] mb-3 group-hover:text-[#D97212] transition-colors">
                   {item.title}
                 </h3>
 

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { GRADES, CURRICULA, BRAND_CONFIG } from '../config/constants';
 import { buildDemoWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
+import simpleLogo from '../Asserts/Bodith logo 1.jpeg';
 
 export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) {
   const [formData, setFormData] = useState({
@@ -161,15 +162,23 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
     <section id="book-demo" className="py-24 bg-[#FAF9F5] border-b border-slate-200/60 relative overflow-hidden">
       
       {/* Decorative Background Gradient Orbs */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-r from-indigo-200/40 via-violet-100/40 to-amber-100/30 blur-3xl rounded-full -z-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-r from-[#172B4D]/10 via-[#F28C28]/15 to-amber-100/25 blur-3xl rounded-full -z-10 pointer-events-none" />
 
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           
           {/* Header Info */}
           <div className="text-center mb-12">
-            <span className="editorial-badge bg-indigo-100 text-indigo-800 border border-indigo-200 mb-3">
-              ★ 100% Free Trial Lesson
+            <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-2 mx-auto mb-4 flex items-center justify-center">
+              <img
+                src={simpleLogo}
+                alt={BRAND_CONFIG.BRAND_NAME}
+                className="w-full h-full object-contain"
+                loading="lazy"
+              />
+            </div>
+            <span className="editorial-badge bg-[#FFF4E8] text-[#172B4D] border border-[#F28C28]/40 mb-3">
+              <span className="text-[#F28C28]">★</span> 100% Free Trial Lesson
             </span>
             <h2 className="section-title">
               Book Your Complimentary 45-Minute Demo
@@ -184,9 +193,9 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
             
             {/* Prefilled Banner Notification if passed */}
             {prefilledProgram && !isSubmitted && (
-              <div className="mb-8 p-4 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-between gap-4 text-xs">
-                <div className="flex items-center gap-2 text-indigo-900">
-                  <svg className="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <div className="mb-8 p-4 rounded-xl bg-[#EEF2F7] border border-[#172B4D]/15 flex items-center justify-between gap-4 text-xs">
+                <div className="flex items-center gap-2 text-[#172B4D]">
+                  <svg className="w-4 h-4 text-[#F28C28] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M12 2v20" />
                     <path d="m17 5-5-3-5 3" />
                   </svg>
@@ -194,7 +203,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                     Selected Program: <strong>{prefilledProgram.title}</strong> ({prefilledProgram.gradeRange})
                   </span>
                 </div>
-                <span className="text-indigo-600 font-semibold uppercase text-[10px] tracking-wider">
+                <span className="text-[#D97212] font-semibold uppercase text-[10px] tracking-wider">
                   Prefilled
                 </span>
               </div>
@@ -219,7 +228,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl border transition-all ${
                         errors.studentName
                           ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                          : 'border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
+                          : 'border-slate-200 focus:border-[#172B4D] focus:ring-2 focus:ring-[#F28C28]/25'
                       }`}
                       required
                     />
@@ -242,7 +251,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl border transition-all ${
                         errors.parentName
                           ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                          : 'border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
+                          : 'border-slate-200 focus:border-[#172B4D] focus:ring-2 focus:ring-[#F28C28]/25'
                       }`}
                       required
                     />
@@ -273,7 +282,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                         className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm pl-12 pr-4 py-3 rounded-xl border transition-all ${
                           errors.mobile
                             ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                            : 'border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
+                            : 'border-slate-200 focus:border-[#172B4D] focus:ring-2 focus:ring-[#F28C28]/25'
                         }`}
                         required
                       />
@@ -299,7 +308,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl border transition-all ${
                         errors.email
                           ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                          : 'border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
+                          : 'border-slate-200 focus:border-[#172B4D] focus:ring-2 focus:ring-[#F28C28]/25'
                       }`}
                       required
                     />
@@ -320,7 +329,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       name="grade"
                       value={formData.grade}
                       onChange={handleChange}
-                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D] cursor-pointer"
                     >
                       {GRADES.map((g) => (
                         <option key={g.value} value={g.value}>
@@ -339,7 +348,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       name="curriculum"
                       value={formData.curriculum}
                       onChange={handleChange}
-                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D] cursor-pointer"
                     >
                       {CURRICULA.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -358,7 +367,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D] cursor-pointer"
                     >
                       {availableSubjects.map((s) => (
                         <option key={s} value={s}>
@@ -382,7 +391,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       min={todayString}
                       value={formData.preferredDate}
                       onChange={handleChange}
-                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D] cursor-pointer"
                     />
                   </div>
 
@@ -395,7 +404,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       name="preferredTime"
                       value={formData.preferredTime}
                       onChange={handleChange}
-                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D] cursor-pointer"
                     >
                       <option value="Morning (10:00 AM – 12:00 PM)">Morning (10:00 AM – 12:00 PM)</option>
                       <option value="Afternoon (2:00 PM – 4:00 PM)">Afternoon (2:00 PM – 4:00 PM)</option>
@@ -414,7 +423,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       name="consent"
                       checked={formData.consent}
                       onChange={handleChange}
-                      className="mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 cursor-pointer"
+                      className="mt-1 w-4 h-4 text-[#172B4D] accent-[#172B4D] rounded border-slate-300 focus:ring-[#F28C28] cursor-pointer"
                     />
                     <span className="text-xs text-slate-600 leading-normal">
                       I agree to receive the demo link and syllabus details via WhatsApp or Email. We respect your privacy and never spam or share numbers with 3rd parties.
@@ -430,11 +439,11 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-primary w-full !py-4 text-base font-bold shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
+                    className="btn-accent w-full !py-4 text-base font-bold flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
-                        <svg className="w-5 h-5 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                        <svg className="w-5 h-5 animate-spin text-[#172B4D]" viewBox="0 0 24 24" fill="none">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                         </svg>
@@ -495,9 +504,9 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
 
                 {/* Summary Card */}
                 <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-left max-w-lg mx-auto mb-8 text-xs text-slate-700 space-y-2">
-                  <div className="flex justify-between border-b border-slate-200 pb-2 font-bold text-slate-900">
+                  <div className="flex justify-between border-b border-slate-200 pb-2 font-bold text-[#172B4D]">
                     <span>Summary of Submitted Details:</span>
-                    <span className="text-indigo-600">Grade {submittedData.grade}</span>
+                    <span className="text-[#D97212]">Grade {submittedData.grade}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Student Name:</span>

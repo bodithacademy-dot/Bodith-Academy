@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduNexa | Premium Online Tuition for Grades 6–12 (CBSE · ICSE · IGCSE)</title>
-  <meta name="description" content="Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curricula. Build strong concepts and book a free demo class." />
+  <title>Bodith Academy | Learn Today Lead Tomorrow — Online Tuition (Grades 6–12)</title>
+  <meta name="description" content="Bodith Academy — Learn Today Lead Tomorrow. Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curricula. Build strong concepts and book a free demo class." />
   
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234F46E5'/><path d='M30 68V32l24 22 24-22v36' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <link rel="icon" type="image/jpeg" href="./src/Asserts/Bodith logo 1.jpeg" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <!-- Google Fonts: Manrope (Primary) & Noto Serif (Supporting) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,17 +21,20 @@
       theme: {
         extend: {
           fontFamily: {
-            heading: ['Outfit', 'sans-serif'],
-            body: ['"Plus Jakarta Sans"', 'sans-serif']
+            heading: ['Manrope', 'sans-serif'],
+            body: ['Manrope', 'sans-serif'],
+            serif: ['"Noto Serif"', 'Georgia', 'serif']
           },
           colors: {
+            navy: { 50: '#EEF2F7', 100: '#DAE2EE', 500: '#355A8E', 600: '#244270', 700: '#172B4D', 800: '#11203B', 900: '#0B1629' },
+            accent: { 50: '#FFF6ED', 100: '#FFEAD5', 500: '#F28C28', 600: '#D97212', 700: '#B4570B' },
             brand: {
-              50: '#EEF2FF',
-              100: '#E0E7FF',
-              500: '#6366F1',
-              600: '#4F46E5',
-              700: '#4338CA',
-              800: '#3730A3'
+              50: '#EEF2F7',
+              100: '#DAE2EE',
+              500: '#F28C28',
+              600: '#172B4D',
+              700: '#11203B',
+              800: '#0B1629'
             }
           }
         }
@@ -47,23 +50,25 @@
   <style>
     :root {
       --bg-primary: #FAF9F5;
-      --font-heading: 'Outfit', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-heading: 'Manrope', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+      --font-serif: 'Noto Serif', Georgia, serif;
     }
     body {
       font-family: var(--font-body);
       background-color: var(--bg-primary);
-      color: #0F172A;
+      color: #172B4D;
       overflow-x: hidden;
     }
     h1, h2, h3, h4, h5, h6 {
       font-family: var(--font-heading);
+      color: #172B4D;
       letter-spacing: -0.02em;
     }
     .hero-gradient-bg {
-      background: radial-gradient(circle at 10% 20%, rgba(238, 242, 255, 0.9) 0%, rgba(250, 249, 245, 0) 50%),
-                  radial-gradient(circle at 90% 40%, rgba(245, 243, 255, 0.8) 0%, rgba(250, 249, 245, 0) 50%),
-                  radial-gradient(circle at 50% 90%, rgba(254, 243, 199, 0.4) 0%, rgba(250, 249, 245, 0) 60%),
+      background: radial-gradient(circle at 12% 18%, rgba(23, 43, 77, 0.06) 0%, rgba(250, 249, 245, 0) 48%),
+                  radial-gradient(circle at 88% 32%, rgba(242, 140, 40, 0.10) 0%, rgba(250, 249, 245, 0) 48%),
+                  radial-gradient(circle at 50% 90%, rgba(254, 243, 199, 0.35) 0%, rgba(250, 249, 245, 0) 60%),
                   #FAF9F5;
     }
     @keyframes ripple {
@@ -80,23 +85,34 @@
     .animate-float-delayed { animation: floatGentle 6s ease-in-out infinite 2s; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
-      padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.95rem; color: #FFFFFF;
-      background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px;
-      box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.35); cursor: pointer; transition: all 250ms ease;
+      padding: 0.875rem 1.75rem; font-weight: 700; font-size: 0.95rem; color: #FFFFFF;
+      background: linear-gradient(135deg, #172B4D 0%, #1F3760 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
+      box-shadow: 0 4px 14px 0 rgba(23, 43, 77, 0.28); cursor: pointer; transition: all 250ms ease;
     }
     .btn-primary:hover {
-      background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%);
-      transform: translateY(-2px); box-shadow: 0 8px 22px 0 rgba(79, 70, 229, 0.45);
+      background: linear-gradient(135deg, #10203B 0%, #172B4D 100%);
+      transform: translateY(-2px); box-shadow: 0 8px 22px 0 rgba(23, 43, 77, 0.36);
+    }
+    .btn-accent {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+      padding: 0.875rem 1.75rem; font-weight: 700; font-size: 0.95rem; color: #172B4D;
+      background: linear-gradient(135deg, #F28C28 0%, #F79D45 100%);
+      border: 1px solid rgba(217, 114, 18, 0.25); border-radius: 14px;
+      box-shadow: 0 4px 16px 0 rgba(242, 140, 40, 0.35); cursor: pointer; transition: all 250ms ease;
+    }
+    .btn-accent:hover {
+      background: linear-gradient(135deg, #E27D1B 0%, #F28C28 100%);
+      transform: translateY(-2px); box-shadow: 0 8px 24px 0 rgba(242, 140, 40, 0.45);
     }
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
-      padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.95rem; color: #0F172A;
-      background-color: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); cursor: pointer; transition: all 250ms ease;
+      padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.95rem; color: #172B4D;
+      background-color: #FFFFFF; border: 1px solid rgba(23, 43, 77, 0.10); border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(23, 43, 77, 0.05); cursor: pointer; transition: all 250ms ease;
     }
     .btn-secondary:hover {
-      background-color: #F8FAFC; border-color: #CBD5E1; transform: translateY(-2px); color: #4F46E5;
+      background-color: #FFF9F2; border-color: rgba(242, 140, 40, 0.55); transform: translateY(-2px); color: #172B4D;
     }
     .btn-whatsapp {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
@@ -112,10 +128,13 @@
     }
     @media (min-width: 640px) { .container-custom { padding-left: 2rem; padding-right: 2rem; } }
     .section-tag {
-      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4F46E5; margin-bottom: 0.75rem; display: inline-block;
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C96A0E; margin-bottom: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .section-tag::before {
+      content: ''; display: inline-block; width: 18px; height: 2px; border-radius: 2px; background-color: #F28C28;
     }
     .section-title {
-      font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #0F172A; margin-bottom: 1rem;
+      font-size: 2.25rem; font-weight: 800; line-height: 1.2; color: #172B4D; margin-bottom: 1rem;
     }
     @media (min-width: 768px) { .section-title { font-size: 2.75rem; } }
     .section-description {
@@ -123,23 +142,26 @@
     }
   </style>
 </head>
-<body class="bg-[#FAF9F5] text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+<body class="bg-[#FAF9F5] text-[#172B4D] antialiased selection:bg-[#172B4D] selection:text-white">
   <div id="root"></div>
 
   <script type="text/babel">
     const { useState, useEffect, useMemo } = React;
 
     // Configurable Constants
-    const BRAND_NAME = "EduNexa";
-    const WHATSAPP_NUMBER = "919542235313";
-    const BUSINESS_PHONE = "+91 95422 35313";
-    const BUSINESS_PHONE_RAW = "919542235313";
-    const BUSINESS_EMAIL = "mallagundlaprakash@gmail.com";
+    const BRAND_NAME = "Bodith Academy";
+    const BRAND_TAGLINE = "Learn Today Lead Tomorrow";
+    const BRAND_LOGO = "./src/Asserts/Bodith logo 1.jpeg";
+    const BRAND_COMPLETE_LOGO = "./src/Asserts/Artboard 1 copy-100.jpg.jpeg";
+    const WHATSAPP_NUMBER = "919010030262";
+    const BUSINESS_PHONE = "+91 90100 30262";
+    const BUSINESS_PHONE_RAW = "919010030262";
+    const BUSINESS_EMAIL = "bodithacademy@gmail.com";
     const BUSINESS_LOCATION = "Online Live Classes – Nationwide & International (India-Based Tutors)";
 
     function buildWhatsAppUrl(message) {
       const cleanNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
-      const defaultMsg = "Hello EduNexa team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
+      const defaultMsg = "Hello Bodith Academy team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
       return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message || defaultMsg)}`;
     }
 
@@ -388,7 +410,7 @@
         studentRelation: "Grade 12 ISC Student",
         rating: 5,
         tag: "Physics & Calculus",
-        quote: "Unlike regular tuition centers with 40 students, EduNexa's small cohort gave me space to ask doubts immediately. My tutor's visual explanations of electromagnetic induction and integration made board revision stress-free.",
+        quote: "Unlike regular tuition centers with 40 students, Bodith Academy's small cohort gave me space to ask doubts immediately. My tutor's visual explanations of electromagnetic induction and integration made board revision stress-free.",
         highlight: "Space to ask doubts freely in every session",
         avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80"
       },
@@ -398,7 +420,7 @@
         studentRelation: "Parents of Anika (Grade 8 ICSE)",
         rating: 5,
         tag: "Middle School Foundation",
-        quote: "We were looking for tutors who focus on 'why' rather than just 'how to pass tests.' EduNexa's monthly progress reviews and responsive tutors keep us completely informed without micromanaging.",
+        quote: "We were looking for tutors who focus on 'why' rather than just 'how to pass tests.' Bodith Academy's monthly progress reviews and responsive tutors keep us completely informed without micromanaging.",
         highlight: "Transparent monthly progress reviews",
         avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80"
       }
@@ -528,13 +550,11 @@
           {/* Header */}
           <header className="sticky top-0 z-50 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-slate-200/80 py-4">
             <div className="container-custom flex items-center justify-between">
-              <a href="#hero" className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 flex items-center justify-center text-white shadow-md">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
-                </div>
+              <a href="#hero" className="flex items-center gap-2.5">
+                <img src={BRAND_LOGO} alt={`${BRAND_NAME} icon`} className="h-10 w-10 sm:h-11 sm:w-11 object-contain mix-blend-multiply" />
                 <div>
-                  <span className="font-heading font-extrabold text-xl text-slate-900 tracking-tight">{BRAND_NAME}</span>
-                  <span className="text-[10px] font-semibold text-slate-500 uppercase block -mt-1">Grades 6–12 Tuition</span>
+                  <span className="font-heading font-extrabold text-xl text-[#172B4D] tracking-tight">{BRAND_NAME}</span>
+                  <span className="text-[10px] font-serif italic text-[#D97212] block -mt-1">{BRAND_TAGLINE}</span>
                 </div>
               </a>
 
@@ -543,7 +563,7 @@
                   <button
                     key={item}
                     onClick={() => scrollTo(item.toLowerCase().replace(' ', '-'))}
-                    className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-[#172B4D] hover:bg-[#EEF2F7]"
                   >
                     {item}
                   </button>
@@ -559,7 +579,7 @@
                 </button>
                 <button
                   onClick={() => scrollTo('book-demo')}
-                  className="btn-primary text-xs sm:text-sm !py-2.5 !px-5"
+                  className="btn-accent text-xs sm:text-sm !py-2.5 !px-5"
                 >
                   Book Free Demo
                 </button>
@@ -573,35 +593,34 @@
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div className="lg:col-span-7 text-left">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-sm text-xs font-semibold text-indigo-900 mb-6">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Admissions Open for 2025–26</span>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#172B4D]/15 shadow-sm text-xs font-semibold text-[#172B4D] mb-6">
+                    <span className="h-2 w-2 rounded-full bg-[#F28C28] animate-pulse"></span>
+                    <span>{BRAND_NAME} · Admissions Open</span>
                     <span className="text-slate-300">|</span>
-                    <span className="text-indigo-600 font-bold">CBSE · ICSE · IGCSE</span>
+                    <span className="text-[#D97212] font-bold">CBSE · ICSE · IGCSE</span>
                   </div>
 
-                  <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
-                    Learn Better. <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-700">
-                      Understand Better.
-                    </span> <br />
-                    Achieve Better.
+                  <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#172B4D] leading-tight mb-6">
+                    Learn Today <br />
+                    <span className="font-serif italic font-semibold text-[#F28C28]">
+                      Lead Tomorrow
+                    </span>
                   </h1>
 
                   <p className="text-lg text-slate-600 leading-relaxed mb-6 max-w-xl">
                     Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curricula. Build strong concepts, gain confidence, and achieve your academic goals with expert guidance.
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 py-2 px-4 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-700 mb-8">
-                    <span className="text-indigo-600 font-bold uppercase text-[11px]">Core Subjects:</span>
-                    <span className="font-semibold text-slate-900">Mathematics</span> ·
-                    <span className="font-semibold text-slate-900">Physics</span> ·
-                    <span className="font-semibold text-slate-900">Science</span> ·
-                    <span className="font-semibold text-slate-900">Social Studies</span>
+                  <div className="flex flex-wrap items-center gap-3 py-2.5 px-4 rounded-xl bg-white/80 border border-[#172B4D]/12 text-xs sm:text-sm text-slate-700 mb-8">
+                    <span className="text-[#D97212] font-bold uppercase text-[11px]">Core Subjects:</span>
+                    <span className="font-semibold text-[#172B4D]">Mathematics</span> <span className="text-[#F28C28]">·</span>
+                    <span className="font-semibold text-[#172B4D]">Physics</span> <span className="text-[#F28C28]">·</span>
+                    <span className="font-semibold text-[#172B4D]">Science</span> <span className="text-[#F28C28]">·</span>
+                    <span className="font-semibold text-[#172B4D]">Biology</span>
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-center gap-4">
-                    <button onClick={() => scrollTo('book-demo')} className="btn-primary w-full sm:w-auto !py-4 !px-8 text-base">
+                    <button onClick={() => scrollTo('book-demo')} className="btn-accent w-full sm:w-auto !py-4 !px-8 text-base">
                       Book a Free Demo →
                     </button>
                     <button onClick={() => scrollTo('programs')} className="btn-secondary w-full sm:w-auto !py-4 !px-7 text-base">
@@ -617,12 +636,12 @@
                       alt="Student studying online"
                       className="w-full h-[460px] object-cover"
                     />
-                    <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/90 backdrop-blur-md shadow-lg">
+                    <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-lg">
                       <div className="flex justify-between items-center mb-1">
-                        <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Interactive Live Session</span>
+                        <span className="text-[11px] font-bold text-[#172B4D] bg-[#FFF4E8] border border-[#F28C28]/30 px-2 py-0.5 rounded">Interactive Live Session</span>
                         <span className="text-[11px] text-slate-500">1:6 Cohort</span>
                       </div>
-                      <p className="text-xs font-semibold text-slate-800">Concept-First Derivations & Digital Whiteboards</p>
+                      <p className="text-xs font-serif italic font-semibold text-[#172B4D]">Concept-First Derivations & Digital Whiteboards</p>
                     </div>
                   </div>
                 </div>
@@ -636,8 +655,8 @@
             <div className="container-custom">
               <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
                 <div className="mb-4">
-                  <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">Quick Course Discovery</span>
-                  <h2 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">Find the Right Tuition Program</h2>
+                  <span className="text-xs font-bold text-[#D97212] uppercase tracking-wider">Quick Course Discovery</span>
+                  <h2 className="text-xl sm:text-2xl font-bold font-heading text-[#172B4D]">Find the Right Tuition Program</h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
@@ -726,7 +745,7 @@
                     key={p.id}
                     onClick={() => setActivePill(p.id)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap ${
-                      activePill === p.id ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'
+                      activePill === p.id ? 'bg-[#172B4D] text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-[#EEF2F7]'
                     }`}
                   >
                     {p.label}
@@ -741,20 +760,20 @@
                     <div>
                       <div className="relative aspect-[16/10] bg-slate-100">
                         <img src={prog.thumbnail} alt={prog.title} className="w-full h-full object-cover" />
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-white text-indigo-900 shadow">
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-white text-[#172B4D] shadow">
                           {prog.badge}
                         </span>
-                        <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold text-white bg-slate-900/80">
+                        <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold text-white bg-[#172B4D]/85">
                           {prog.gradeRange}
                         </span>
                       </div>
                       <div className="p-5">
                         <div className="flex gap-1 mb-2">
                           {prog.subjects.map(s => (
-                            <span key={s} className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">{s}</span>
+                            <span key={s} className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-[#172B4D]">{s}</span>
                           ))}
                         </div>
-                        <h3 className="font-heading font-bold text-lg text-slate-900 mb-2">{prog.title}</h3>
+                        <h3 className="font-heading font-bold text-lg text-[#172B4D] mb-2">{prog.title}</h3>
                         <p className="text-xs text-slate-600 mb-4 line-clamp-3 leading-relaxed">{prog.description}</p>
                       </div>
                     </div>
@@ -767,7 +786,7 @@
                             setDemoForm(d => ({ ...d, grade: prog.grades[0], subject: prog.subjects[0] }));
                             scrollTo('book-demo');
                           }}
-                          className="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold"
+                          className="py-2 rounded-xl bg-[#172B4D] hover:bg-[#F28C28] hover:text-[#172B4D] text-white text-xs font-bold transition-colors"
                         >
                           Book Demo
                         </button>
@@ -802,9 +821,9 @@
                   <div key={sub.id} className="bg-[#FAF9F5] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
                     <div>
                       <img src={sub.image} alt={sub.name} className="w-full h-36 object-cover rounded-xl mb-4" />
-                      <span className="text-[10px] font-bold uppercase text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">{sub.grades}</span>
-                      <h3 className="font-heading font-bold text-xl text-slate-900 mt-2 mb-1">{sub.name}</h3>
-                      <p className="text-xs text-indigo-600 font-semibold mb-3">{sub.tagline}</p>
+                      <span className="text-[10px] font-bold uppercase text-[#172B4D] bg-[#FFF4E8] border border-[#F28C28]/25 px-2 py-0.5 rounded">{sub.grades}</span>
+                      <h3 className="font-heading font-bold text-xl text-[#172B4D] mt-2 mb-1">{sub.name}</h3>
+                      <p className="text-xs text-[#D97212] font-semibold mb-3">{sub.tagline}</p>
                       <p className="text-xs text-slate-600 mb-4 leading-relaxed">{sub.description}</p>
                     </div>
 
@@ -813,7 +832,7 @@
                         setFinderFilters({ ...finderFilters, subject: sub.name });
                         scrollTo('programs');
                       }}
-                      className="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#172B4D] hover:text-[#D97212] hover:underline flex items-center gap-1"
                     >
                       View Programs →
                     </button>
@@ -870,10 +889,10 @@
                   { step: "4", title: "Connect & Get Started", desc: "Review diagnostic feedback and confirm weekly slots." }
                 ].map(s => (
                   <div key={s.step} className="bg-[#FAF9F5] rounded-2xl border border-slate-200 p-6">
-                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#172B4D] text-[#F28C28] font-bold flex items-center justify-center mb-4">
                       {s.step}
                     </div>
-                    <h3 className="font-heading font-bold text-base text-slate-900 mb-1">{s.title}</h3>
+                    <h3 className="font-heading font-bold text-base text-[#172B4D] mb-1">{s.title}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
                   </div>
                 ))}
@@ -900,16 +919,16 @@
                     grades: "Grades 6–12",
                     tagline: "Logic, concepts & problem-solving",
                     desc: "Experienced mathematics educators specializing in conceptual clarity, logical reasoning, problem-solving, and board examination preparation.",
-                    accent: "border-indigo-500",
-                    badge: "bg-indigo-50 text-indigo-700"
+                    accent: "border-[#172B4D]",
+                    badge: "bg-[#EEF2F7] text-[#172B4D]"
                   },
                   {
                     subject: "Physics",
                     grades: "Grades 9–12",
                     tagline: "Scientific principles & numericals",
                     desc: "Qualified physics educators focused on building strong scientific fundamentals through conceptual explanations, numerical problem-solving, and practical applications.",
-                    accent: "border-violet-500",
-                    badge: "bg-violet-50 text-violet-700"
+                    accent: "border-[#F28C28]",
+                    badge: "bg-[#FFF4E8] text-[#B4570B]"
                   },
                   {
                     subject: "Science",
@@ -934,8 +953,8 @@
                         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expert Faculty</span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Available</span>
                       </div>
-                      <h3 className="font-heading font-extrabold text-xl text-slate-900 mb-1">{exp.subject}</h3>
-                      <p className="text-xs font-semibold text-indigo-600 mb-3">{exp.tagline}</p>
+                      <h3 className="font-heading font-extrabold text-xl text-[#172B4D] mb-1">{exp.subject}</h3>
+                      <p className="text-xs font-semibold text-[#D97212] mb-3">{exp.tagline}</p>
                       <p className="text-xs text-slate-600 leading-relaxed mb-4">{exp.desc}</p>
                       <span className={`text-xs font-bold px-3 py-1 rounded-full inline-block mb-4 ${exp.badge}`}>{exp.grades}</span>
                     </div>
@@ -944,7 +963,7 @@
                         const msg = `Hello! I would like to enquire about ${exp.subject} tuition (${exp.grades}).`;
                         openWhatsApp(buildWhatsAppUrl(msg));
                       }}
-                      className="w-full py-2.5 rounded-xl border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white transition-colors text-xs font-bold"
+                      className="w-full py-2.5 rounded-xl border border-[#172B4D] text-[#172B4D] hover:bg-[#172B4D] hover:text-white transition-colors text-xs font-bold"
                     >
                       Enquire on WhatsApp
                     </button>
@@ -959,11 +978,13 @@
             <div className="container-custom">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div className="lg:col-span-5">
-                  <img
-                    src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80"
-                    alt="Teacher explaining concepts"
-                    className="w-full rounded-2xl shadow-xl border-4 border-[#FAF9F5]"
-                  />
+                  <div className="rounded-3xl bg-white border border-slate-200/80 shadow-2xl p-6 sm:p-10 flex items-center justify-center min-h-[300px] sm:min-h-[360px]">
+                    <img
+                      src={BRAND_COMPLETE_LOGO}
+                      alt={`${BRAND_NAME} — ${BRAND_TAGLINE}`}
+                      className="w-full h-auto object-contain"
+                    />
+                  </div>
                 </div>
                 <div className="lg:col-span-7">
                   <span className="section-tag">About Our Platform</span>
@@ -1003,10 +1024,10 @@
                     <div>
                       <div className="flex justify-between items-center mb-3">
                         <span className="text-amber-500 font-bold">★★★★★</span>
-                        <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">{item.tag}</span>
+                        <span className="text-[11px] font-bold text-[#172B4D] bg-[#FFF4E8] border border-[#F28C28]/25 px-2 py-0.5 rounded">{item.tag}</span>
                       </div>
-                      <h4 className="font-bold text-slate-900 text-sm mb-2">"{item.highlight}"</h4>
-                      <p className="text-xs text-slate-600 italic leading-relaxed mb-4">"{item.quote}"</p>
+                      <h4 className="font-bold text-[#172B4D] text-sm mb-2">"{item.highlight}"</h4>
+                      <p className="text-xs font-serif text-slate-600 italic leading-relaxed mb-4">"{item.quote}"</p>
                     </div>
                     <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
                       <img src={item.avatar} alt={item.author} className="w-9 h-9 rounded-full object-cover" />
@@ -1055,7 +1076,10 @@
           <section id="book-demo" className="py-20 bg-[#FAF9F5] border-t border-slate-200">
             <div className="container-custom max-w-3xl">
               <div className="text-center mb-10">
-                <span className="editorial-badge bg-indigo-100 text-indigo-800 border border-indigo-200 mb-2">★ 100% Free Trial</span>
+                <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 shadow-sm p-2 mx-auto mb-4 flex items-center justify-center">
+                  <img src={BRAND_LOGO} alt={BRAND_NAME} className="w-full h-full object-contain" />
+                </div>
+                <span className="editorial-badge bg-[#FFF4E8] text-[#172B4D] border border-[#F28C28]/40 mb-2"><span className="text-[#F28C28]">★</span> 100% Free Trial</span>
                 <h2 className="section-title">Book Your 45-Minute Free Demo</h2>
                 <p className="section-description mx-auto">Experience our whiteboard classroom and get a free diagnostic assessment.</p>
               </div>
@@ -1156,14 +1180,14 @@
                           type="checkbox"
                           checked={demoForm.consent}
                           onChange={e => setDemoForm({ ...demoForm, consent: e.target.checked })}
-                          className="w-4 h-4 text-indigo-600 rounded"
+                          className="w-4 h-4 text-[#172B4D] accent-[#172B4D] rounded"
                         />
                         <span>I consent to receiving class links and updates via WhatsApp/Email.</span>
                       </label>
                       {demoErrors.consent && <p className="text-rose-500 text-xs mt-1">{demoErrors.consent}</p>}
                     </div>
 
-                    <button type="submit" className="btn-primary w-full !py-4 text-base font-bold shadow-lg">
+                    <button type="submit" className="btn-accent w-full !py-4 text-base font-bold shadow-lg">
                       Request My Free Demo Class →
                     </button>
                   </form>
@@ -1201,8 +1225,8 @@
                   <p className="section-description mb-6">Have questions regarding syllabus or schedule?</p>
                   
                   <div className="space-y-3 text-sm">
-                    <p><strong>Phone:</strong> {BUSINESS_PHONE}</p>
-                    <p><strong>Email:</strong> {BUSINESS_EMAIL}</p>
+                    <p><strong>Phone:</strong> <a href={`tel:${BUSINESS_PHONE_RAW}`} className="text-[#172B4D] hover:text-[#D97212] font-semibold underline">{BUSINESS_PHONE}</a></p>
+                    <p><strong>Email:</strong> <a href={`mailto:${BUSINESS_EMAIL}`} className="text-[#172B4D] hover:text-[#D97212] font-semibold underline">{BUSINESS_EMAIL}</a></p>
                     <p><strong>Location:</strong> {BUSINESS_LOCATION}</p>
                   </div>
                 </div>
@@ -1219,11 +1243,13 @@
           </section>
 
           {/* Footer */}
-          <footer className="bg-[#0A0F1D] text-slate-400 py-12 border-t border-slate-800">
+          <footer className="bg-[#172B4D] text-slate-300 py-12 border-t border-[#244270]">
             <div className="container-custom text-center text-xs space-y-3">
-              <p className="font-heading font-bold text-white text-base">{BRAND_NAME} Academic Tutoring</p>
-              <p>CBSE · ICSE · Cambridge IGCSE | Grades 6–12 Online Tuition</p>
-              <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+              <div className="inline-block bg-white rounded-2xl px-5 py-3.5 shadow-lg mx-auto">
+                <img src={BRAND_COMPLETE_LOGO} alt={`${BRAND_NAME} — ${BRAND_TAGLINE}`} className="h-20 sm:h-24 w-auto object-contain" />
+              </div>
+              <p className="text-[#F28C28] font-medium">CBSE · ICSE · Cambridge IGCSE | Grades 6–12 Online Tuition</p>
+              <p>© {new Date().getFullYear()} {BRAND_NAME}. {BRAND_TAGLINE}. All rights reserved.</p>
             </div>
           </footer>
 

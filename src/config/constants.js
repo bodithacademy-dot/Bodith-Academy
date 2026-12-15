@@ -1,36 +1,37 @@
 /**
- * EduNexa - Centralized Configuration & Configurable Constants
+ * Bodith Academy - Centralized Configuration & Configurable Constants
  * Update these placeholder values when official business information is supplied.
  */
 
 export const BRAND_CONFIG = {
-  BRAND_NAME: "EduNexa",
-  TAGLINE: "Personalized Online Tuition for Grades 6–12",
+  BRAND_NAME: "Bodith Academy",
+  TAGLINE: "Learn Today Lead Tomorrow",
   BADGE_TEXT: "CBSE · ICSE · IGCSE Specialist",
-  LOGO_PATH: null, // Set to custom SVG or image path if available
-  ESTABLISHED_NOTE: "Concept-First Academic Mentorship",
+  LOGO_PATH: "/src/Asserts/Bodith logo 1.jpeg",
+  COMPLETE_LOGO_PATH: "/src/Asserts/Artboard 1 copy-100.jpg.jpeg",
+  ESTABLISHED_NOTE: "Learn Today Lead Tomorrow",
 };
 
 // Business Contact Information
-export const BUSINESS_PHONE = "+91 95422 35313";
-export const BUSINESS_PHONE_RAW = "919542235313";
-export const BUSINESS_EMAIL = "mallagundlaprakash@gmail.com";
+export const BUSINESS_PHONE = "+91 90100 30262";
+export const BUSINESS_PHONE_RAW = "919010030262";
+export const BUSINESS_EMAIL = "bodithacademy@gmail.com";
 export const BUSINESS_LOCATION = "Online Live Classes – Nationwide & International (India-Based Tutors)";
 
 // WhatsApp Integration Number
 // International format without +, spaces, or punctuation
-export const WHATSAPP_NUMBER = "919542235313"; // WhatsApp Business number
+export const WHATSAPP_NUMBER = "919010030262"; // WhatsApp Business number
 
 // Default prefilled message template
 export const DEFAULT_WHATSAPP_MESSAGE = 
-  "Hello EduNexa team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
+  "Hello Bodith Academy team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
 
 // Social Links (Set to empty string or URL when official channels are verified)
 export const SOCIAL_LINKS = {
-  linkedin: "https://linkedin.com/company/edunexa-placeholder",
-  youtube: "https://youtube.com/@edunexa-placeholder",
-  instagram: "https://instagram.com/edunexa.placeholder",
-  twitter: "https://x.com/edunexa_placeholder"
+  linkedin: "https://linkedin.com/company/bodith-academy-placeholder",
+  youtube: "https://youtube.com/@bodithacademy-placeholder",
+  instagram: "https://instagram.com/bodithacademy.placeholder",
+  twitter: "https://x.com/bodithacademy_placeholder"
 };
 
 // Curriculum Options

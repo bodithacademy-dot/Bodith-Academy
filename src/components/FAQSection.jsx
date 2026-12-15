@@ -32,25 +32,25 @@ export default function FAQSection() {
                 key={faq.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'border-indigo-200 bg-indigo-50/20 shadow-sm'
-                    : 'border-slate-200 bg-[#FAF9F5] hover:border-slate-300'
+                    ? 'border-[#F28C28]/45 bg-[#FFF9F2] shadow-sm'
+                    : 'border-slate-200 bg-[#FAF9F5] hover:border-[#172B4D]/25'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleFAQ(faq.id)}
-                  className="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-2xl"
+                  className="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-[#F28C28] rounded-2xl"
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${faq.id}`}
                 >
-                  <span className="font-heading font-bold text-base sm:text-lg text-slate-900">
+                  <span className="font-heading font-bold text-base sm:text-lg text-[#172B4D]">
                     {faq.question}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
-                        ? 'bg-indigo-600 text-white rotate-180'
-                        : 'bg-white text-slate-600 border border-slate-200'
+                        ? 'bg-[#172B4D] text-[#F28C28] rotate-180'
+                        : 'bg-white text-[#172B4D] border border-slate-200'
                     }`}
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -62,7 +62,7 @@ export default function FAQSection() {
                 {isOpen && (
                   <div
                     id={`faq-answer-${faq.id}`}
-                    className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-indigo-100/60 pt-4"
+                    className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-[#F28C28]/20 pt-4"
                   >
                     {faq.answer}
                   </div>
@@ -75,11 +75,11 @@ export default function FAQSection() {
         {/* Still have questions banner */}
         <div className="text-center mt-12 text-sm text-slate-600">
           <span>Have a specific query not covered here? </span>
-          <a href="#contact" className="text-indigo-600 font-bold hover:underline">
+          <a href="#contact" className="text-[#D97212] hover:text-[#172B4D] font-bold hover:underline">
             Contact our academic team
           </a>
           <span> or </span>
-          <a href="#book-demo" className="text-indigo-600 font-bold hover:underline">
+          <a href="#book-demo" className="text-[#D97212] hover:text-[#172B4D] font-bold hover:underline">
             Request a Free Demo Session
           </a>
         </div>

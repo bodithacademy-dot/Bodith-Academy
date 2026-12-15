@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BRAND_CONFIG, NAV_LINKS, WHATSAPP_NUMBER } from '../config/constants';
 import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
+import brandLogo from '../Asserts/Bodith logo 1.jpeg';
 
 export default function Header({ onOpenDemoModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -64,22 +65,20 @@ export default function Header({ onOpenDemoModal }) {
             <a
               href="#hero"
               onClick={(e) => handleNavClick(e, '#hero')}
-              className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1"
-              aria-label={`${BRAND_CONFIG.BRAND_NAME} Home`}
+              className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-[#F28C28] rounded-lg p-1 shrink-0"
+              aria-label={`${BRAND_CONFIG.BRAND_NAME} — ${BRAND_CONFIG.TAGLINE}`}
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-                  <path d="M6 6h10" />
-                  <path d="M6 10h10" />
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-xl tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
+              <img
+                src={brandLogo}
+                alt={`${BRAND_CONFIG.BRAND_NAME} icon`}
+                className="h-10 w-10 sm:h-11 sm:w-11 object-contain mix-blend-multiply transition-transform group-hover:scale-105 shrink-0"
+              />
+              <div className="flex flex-col whitespace-nowrap">
+                <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-[#172B4D] group-hover:text-[#D97212] transition-colors">
                   {BRAND_CONFIG.BRAND_NAME}
                 </span>
-                <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-500 -mt-1">
-                  Grades 6–12 Tuition
+                <span className="text-[10px] font-serif italic text-[#D97212] -mt-1">
+                  {BRAND_CONFIG.TAGLINE}
                 </span>
               </div>
             </a>
@@ -96,8 +95,8 @@ export default function Header({ onOpenDemoModal }) {
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                       isActive
-                        ? 'text-indigo-600 font-semibold bg-indigo-50/80'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
+                        ? 'text-[#172B4D] font-bold bg-[#FFF4E8] border border-[#F28C28]/30'
+                        : 'text-slate-600 hover:text-[#172B4D] hover:bg-[#EEF2F7]/70'
                     }`}
                   >
                     {link.label}
@@ -123,7 +122,7 @@ export default function Header({ onOpenDemoModal }) {
               <a
                 href="#book-demo"
                 onClick={(e) => handleNavClick(e, '#book-demo')}
-                className="btn-primary text-sm !py-2.5 !px-5"
+                className="btn-accent text-sm !py-2.5 !px-5"
               >
                 <span>Book Free Demo</span>
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -137,7 +136,7 @@ export default function Header({ onOpenDemoModal }) {
               <a
                 href="#book-demo"
                 onClick={(e) => handleNavClick(e, '#book-demo')}
-                className="btn-primary text-xs !py-2 !px-3 sm:hidden"
+                className="btn-accent text-xs !py-2 !px-3 sm:hidden"
               >
                 Demo Class
               </a>
@@ -145,7 +144,7 @@ export default function Header({ onOpenDemoModal }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="p-2.5 rounded-lg text-[#172B4D] hover:bg-[#EEF2F7] focus:outline-none focus:ring-2 focus:ring-[#F28C28]"
                 aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
                 aria-expanded={mobileMenuOpen}
               >
@@ -175,7 +174,7 @@ export default function Header({ onOpenDemoModal }) {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/60 transition-colors flex items-center justify-between"
+                  className="px-4 py-3 rounded-lg text-base font-medium text-[#172B4D] hover:text-[#D97212] hover:bg-[#FFF4E8] transition-colors flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <svg className="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -189,7 +188,7 @@ export default function Header({ onOpenDemoModal }) {
               <a
                 href="#book-demo"
                 onClick={(e) => handleNavClick(e, '#book-demo')}
-                className="btn-primary w-full text-center py-3"
+                className="btn-accent w-full text-center py-3"
               >
                 <span>Book a Free Demo Class</span>
               </a>

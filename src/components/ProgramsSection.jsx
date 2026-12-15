@@ -102,8 +102,8 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
               onClick={() => setActivePill(pill.id)}
               className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 activePill === pill.id
-                  ? 'bg-slate-900 text-white shadow-md'
-                  : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-[#172B4D] text-white shadow-md'
+                  : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-[#EEF2F7] hover:text-[#172B4D]'
               }`}
             >
               {pill.label}
@@ -113,28 +113,28 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
 
         {/* Active Filters Summary if Set */}
         {hasActiveFinderFilters && (
-          <div className="mb-6 p-3.5 bg-indigo-50/80 border border-indigo-100 rounded-xl flex items-center justify-between gap-4 text-xs">
-            <div className="flex items-center gap-2 text-indigo-900 flex-wrap">
+          <div className="mb-6 p-3.5 bg-[#FFF6ED] border border-[#F28C28]/30 rounded-xl flex items-center justify-between gap-4 text-xs">
+            <div className="flex items-center gap-2 text-[#172B4D] flex-wrap">
               <span className="font-bold">Active Course Finder Filter:</span>
               {activeFinderFilters.grade && (
-                <span className="bg-white px-2 py-0.5 rounded border border-indigo-200 font-semibold">
+                <span className="bg-white px-2 py-0.5 rounded border border-[#F28C28]/40 font-semibold">
                   Grade {activeFinderFilters.grade}
                 </span>
               )}
               {activeFinderFilters.curriculum && (
-                <span className="bg-white px-2 py-0.5 rounded border border-indigo-200 font-semibold">
+                <span className="bg-white px-2 py-0.5 rounded border border-[#F28C28]/40 font-semibold">
                   {activeFinderFilters.curriculum.toLowerCase().includes('board') || activeFinderFilters.curriculum.toLowerCase().includes('curriculum')
                     ? activeFinderFilters.curriculum
                     : `${activeFinderFilters.curriculum} Board`}
                 </span>
               )}
               {activeFinderFilters.subject && (
-                <span className="bg-white px-2 py-0.5 rounded border border-indigo-200 font-semibold">
+                <span className="bg-white px-2 py-0.5 rounded border border-[#F28C28]/40 font-semibold">
                   {activeFinderFilters.subject}
                 </span>
               )}
             </div>
-            <span className="text-slate-500 font-medium whitespace-nowrap">
+            <span className="text-slate-600 font-medium whitespace-nowrap">
               Showing {filteredPrograms.length} matching courses
             </span>
           </div>
@@ -154,7 +154,7 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
         ) : (
           /* Helpful Empty State */
           <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center max-w-lg mx-auto">
-            <div className="w-16 h-16 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-full bg-[#EEF2F7] text-[#172B4D] flex items-center justify-center mx-auto mb-4">
               <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />

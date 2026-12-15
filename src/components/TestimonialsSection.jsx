@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={prevSlide}
-              className="w-12 h-12 rounded-xl bg-white border border-slate-200/80 shadow-sm hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200/80 shadow-sm hover:bg-[#EEF2F7] flex items-center justify-center text-[#172B4D] transition-colors focus:outline-none focus:ring-2 focus:ring-[#F28C28]"
               aria-label="Previous Testimonial"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -43,7 +43,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={nextSlide}
-              className="w-12 h-12 rounded-xl bg-white border border-slate-200/80 shadow-sm hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200/80 shadow-sm hover:bg-[#EEF2F7] flex items-center justify-center text-[#172B4D] transition-colors focus:outline-none focus:ring-2 focus:ring-[#F28C28]"
               aria-label="Next Testimonial"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -74,18 +74,18 @@ export default function TestimonialsSection() {
                         </svg>
                       ))}
                     </div>
-                    <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-[#172B4D] bg-[#FFF4E8] border border-[#F28C28]/25 px-2.5 py-0.5 rounded-full">
                       {item.tag}
                     </span>
                   </div>
 
                   {/* Highlight Quote */}
-                  <h4 className="font-heading text-lg font-bold text-slate-900 mb-3">
+                  <h4 className="font-heading text-lg font-bold text-[#172B4D] mb-3">
                     "{item.highlight}"
                   </h4>
 
-                  {/* Full Feedback */}
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6 italic">
+                  {/* Full Feedback (Noto Serif supporting font) */}
+                  <p className="text-sm font-serif text-slate-600 leading-relaxed mb-6 italic">
                     "{item.quote}"
                   </p>
                 </div>
@@ -100,7 +100,7 @@ export default function TestimonialsSection() {
                       loading="lazy"
                     />
                     <div>
-                      <p className="font-heading font-bold text-sm text-slate-900">
+                      <p className="font-heading font-bold text-sm text-[#172B4D]">
                         {item.author}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -128,7 +128,7 @@ export default function TestimonialsSection() {
               type="button"
               onClick={() => setCurrentIndex(i)}
               className={`h-2 rounded-full transition-all ${
-                currentIndex === i ? 'w-8 bg-indigo-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                currentIndex === i ? 'w-8 bg-[#F28C28]' : 'w-2 bg-slate-300 hover:bg-slate-400'
               }`}
               aria-label={`Go to slide ${i + 1}`}
             />

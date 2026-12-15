@@ -69,7 +69,7 @@ export default function ContactSection() {
               
               {/* Phone Card */}
               <div className="p-4 rounded-2xl bg-[#FAF9F5] border border-slate-200/80 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EEF2F7] text-[#172B4D] flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
@@ -80,7 +80,7 @@ export default function ContactSection() {
                   </span>
                   <a
                     href={`tel:${BUSINESS_PHONE_RAW}`}
-                    className="font-heading font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors"
+                    className="font-heading font-bold text-[#172B4D] text-sm hover:text-[#D97212] transition-colors block"
                   >
                     {BUSINESS_PHONE}
                   </a>
@@ -92,7 +92,7 @@ export default function ContactSection() {
 
               {/* Email Card */}
               <div className="p-4 rounded-2xl bg-[#FAF9F5] border border-slate-200/80 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF4E8] text-[#D97212] flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect width="20" height="16" x="2" y="4" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -104,7 +104,7 @@ export default function ContactSection() {
                   </span>
                   <a
                     href={`mailto:${BUSINESS_EMAIL}`}
-                    className="font-heading font-bold text-slate-900 text-sm break-all hover:text-indigo-600 transition-colors"
+                    className="font-heading font-bold text-[#172B4D] text-sm break-all hover:text-[#D97212] transition-colors block"
                   >
                     {BUSINESS_EMAIL}
                   </a>
@@ -182,7 +182,7 @@ export default function ContactSection() {
                       value={contactForm.name}
                       onChange={handleChange}
                       placeholder="e.g. Rahul Verma"
-                      className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     />
                     {formErrors.name && (
                       <p className="mt-1 text-xs text-rose-500">{formErrors.name}</p>
@@ -200,7 +200,7 @@ export default function ContactSection() {
                       value={contactForm.email}
                       onChange={handleChange}
                       placeholder="name@example.com"
-                      className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     />
                     {formErrors.email && (
                       <p className="mt-1 text-xs text-rose-500">{formErrors.email}</p>
@@ -220,7 +220,7 @@ export default function ContactSection() {
                       value={contactForm.phone}
                       onChange={handleChange}
                       placeholder="Mobile number"
-                      className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     />
                   </div>
 
@@ -233,7 +233,7 @@ export default function ContactSection() {
                       name="subject"
                       value={contactForm.subject}
                       onChange={handleChange}
-                      className="w-full bg-white text-slate-900 text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full bg-white text-slate-900 text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     >
                       <option value="General Academic Query">General Academic Query</option>
                       <option value="Grade 6–8 Foundation">Grade 6–8 Foundation</option>
@@ -256,7 +256,7 @@ export default function ContactSection() {
                     value={contactForm.message}
                     onChange={handleChange}
                     placeholder="Tell us about your student's school, board, target subject, or specific learning challenges..."
-                    className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                   />
                   {formErrors.message && (
                     <p className="mt-1 text-xs text-rose-500">{formErrors.message}</p>

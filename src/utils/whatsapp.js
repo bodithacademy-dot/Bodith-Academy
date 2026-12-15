@@ -46,7 +46,7 @@ export function buildDemoWhatsAppUrl(formData) {
     preferredDate ? `• *Preferred Date:* ${preferredDate}` : null,
     preferredTime ? `• *Preferred Time:* ${preferredTime}` : null,
     `----------------------------------------`,
-    `_Hello EduNexa Academic Counselor! I would like to schedule a free demo session based on these details. Please connect with available slots._`
+    `_Hello ${BRAND_CONFIG.BRAND_NAME} Academic Counselor! I would like to schedule a free demo session based on these details. Please connect with available slots._`
   ].filter(Boolean);
 
   const message = lines.join('\n');

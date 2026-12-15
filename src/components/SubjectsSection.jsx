@@ -84,20 +84,20 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
 
                 {/* Subject Floating Icon */}
-                <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white/95 text-indigo-700 flex items-center justify-center shadow-md backdrop-blur-sm">
+                <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white/95 text-[#172B4D] border border-[#F28C28]/25 flex items-center justify-center shadow-md backdrop-blur-sm">
                   {renderSubjectIcon(subject.icon)}
                 </div>
 
-                <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 text-white backdrop-blur-sm">
+                <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#172B4D]/85 text-white backdrop-blur-sm">
                   {subject.grades}
                 </div>
               </div>
 
               {/* Title & Tagline */}
-              <h3 className="font-heading text-xl font-bold text-slate-900 mb-1 group-hover:text-indigo-600 transition-colors">
+              <h3 className="font-heading text-xl font-bold text-[#172B4D] mb-1 group-hover:text-[#D97212] transition-colors">
                 {subject.name}
               </h3>
-              <p className="text-xs font-semibold text-indigo-600 mb-3">
+              <p className="text-xs font-semibold text-[#D97212] mb-3">
                 {subject.tagline}
               </p>
 
@@ -114,7 +114,7 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
                 <ul className="space-y-1 text-xs text-slate-700">
                   {subject.coreTopics.map((topic, i) => (
                     <li key={i} className="flex items-start gap-1.5">
-                      <span className="text-indigo-500 font-bold">•</span>
+                      <span className="text-[#F28C28] font-bold">•</span>
                       <span className="line-clamp-1">{topic}</span>
                     </li>
                   ))}
@@ -130,7 +130,7 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
                 <button
                   type="button"
                   onClick={() => handleSubjectClick(subject.name)}
-                  className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
+                  className="text-xs font-bold text-[#172B4D] hover:text-[#D97212] flex items-center gap-1 group-hover:translate-x-0.5 transition-all"
                 >
                   <span>View Courses</span>
                   <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

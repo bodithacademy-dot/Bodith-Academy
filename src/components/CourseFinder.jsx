@@ -22,6 +22,8 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
       return [
         { id: "Mathematics", label: "Mathematics" },
         { id: "Physics", label: "Physics" },
+        { id: "Biology", label: "Biology" },
+        { id: "Economics", label: "Economics (IGCSE)" },
         { id: "All", label: "All Subjects" }
       ];
     } else {

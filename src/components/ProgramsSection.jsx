@@ -11,42 +11,17 @@ const QUICK_FILTER_PILLS = [
   { id: 'cbse', label: 'CBSE Focus' },
   { id: 'icse', label: 'ICSE / ISC' },
   { id: 'igcse', label: 'Cambridge IGCSE' },
+  { id: 'biology', label: 'Biology' },
+  { id: 'economics', label: 'Economics' },
 ];
 
-export default function ProgramsSection({ activeFinderFilters, onSelectProgramForDemo }) {
+export default function ProgramsSection({ onSelectProgramForDemo }) {
   const [activePill, setActivePill] = useState('all');
 
-  // Filter programs based on both course finder inputs and quick pill tags
+  // Filter programs based on quick pill tags
   const filteredPrograms = useMemo(() => {
     return PROGRAMS_DATA.filter((prog) => {
-      // 1. Course Finder Filter: Grade
-      if (activeFinderFilters.grade) {
-        if (!prog.grades.includes(activeFinderFilters.grade)) {
-          return false;
-        }
-      }
-
-      // 2. Course Finder Filter: Curriculum
-      if (activeFinderFilters.curriculum) {
-        const target = activeFinderFilters.curriculum.toLowerCase();
-        const matches = prog.curriculums.some((c) => {
-          const item = c.toLowerCase();
-          return item === target || item.includes(target) || target.includes(item);
-        });
-        if (!matches) {
-          return false;
-        }
-      }
-
-      // 3. Course Finder Filter: Subject
-      if (activeFinderFilters.subject) {
-        const hasSubject = prog.subjects.some((s) =>
-          s.toLowerCase().includes(activeFinderFilters.subject.toLowerCase())
-        );
-        if (!hasSubject) return false;
-      }
-
-      // 4. Quick Category Pill
+      // Quick Category Pill
       if (activePill === 'foundation') {
         return prog.grades.some((g) => ['6', '7', '8'].includes(g));
       }
@@ -65,18 +40,21 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
       if (activePill === 'igcse') {
         return prog.curriculums.includes('IGCSE');
       }
+      if (activePill === 'biology') {
+        return prog.subjects.some((s) => s.toLowerCase().includes('biology'));
+      }
+      if (activePill === 'economics') {
+        return prog.subjects.some((s) => s.toLowerCase() === 'economics');
+      }
 
       return true;
     });
-  }, [activeFinderFilters, activePill]);
-
-  const hasActiveFinderFilters = 
-    Boolean(activeFinderFilters.grade || activeFinderFilters.curriculum || activeFinderFilters.subject);
+  }, [activePill]);
 
   return (
     <section id="programs" className="py-20 bg-[#FAF9F5] border-t border-slate-200/60">
       <div className="container-custom">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div className="max-w-2xl">
@@ -85,7 +63,7 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
               Programs & Tuition Batches
             </h2>
             <p className="section-description">
-              Carefully structured syllabi designed for concept clarity, continuous assessment, and board exam success. Taught in micro-batches of max 6 students or 1-on-1.
+              Carefully structured syllabi designed for concept clarity, continuous assessment, and board exam success. Taught in 1-on-1 sessions or micro-batches of up to 6 students.
             </p>
           </div>
 
@@ -101,51 +79,21 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
               key={pill.id}
               type="button"
               onClick={() => setActivePill(pill.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
-                activePill === pill.id
-                  ? 'bg-[#172B4D] text-white shadow-md'
-                  : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-[#EEF2F7] hover:text-[#172B4D]'
-              }`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${activePill === pill.id
+                ? 'bg-[#172B4D] text-white shadow-md'
+                : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-[#EEF2F7] hover:text-[#172B4D]'
+                }`}
             >
               {pill.label}
             </button>
           ))}
         </div>
 
-        {/* Active Filters Summary if Set */}
-        {hasActiveFinderFilters && (
-          <div className="mb-6 p-3.5 bg-[#FFF6ED] border border-[#F28C28]/30 rounded-xl flex items-center justify-between gap-4 text-xs">
-            <div className="flex items-center gap-2 text-[#172B4D] flex-wrap">
-              <span className="font-bold">Active Course Finder Filter:</span>
-              {activeFinderFilters.grade && (
-                <span className="bg-white px-2 py-0.5 rounded border border-[#F28C28]/40 font-semibold">
-                  Grade {activeFinderFilters.grade}
-                </span>
-              )}
-              {activeFinderFilters.curriculum && (
-                <span className="bg-white px-2 py-0.5 rounded border border-[#F28C28]/40 font-semibold">
-                  {activeFinderFilters.curriculum.toLowerCase().includes('board') || activeFinderFilters.curriculum.toLowerCase().includes('curriculum')
-                    ? activeFinderFilters.curriculum
-                    : `${activeFinderFilters.curriculum} Board`}
-                </span>
-              )}
-              {activeFinderFilters.subject && (
-                <span className="bg-white px-2 py-0.5 rounded border border-[#F28C28]/40 font-semibold">
-                  {activeFinderFilters.subject}
-                </span>
-              )}
-            </div>
-            <span className="text-slate-600 font-medium whitespace-nowrap">
-              Showing {filteredPrograms.length} matching courses
-            </span>
-          </div>
-        )}
-
         {/* Program Cards Grid */}
         {filteredPrograms.length > 0 ? (
           <div
-            key={`${activePill}-${activeFinderFilters.grade}-${activeFinderFilters.curriculum}-${activeFinderFilters.subject}`}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-filter-in"
+            key={activePill}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 animate-filter-in"
           >
             {filteredPrograms.map((prog, idx) => (
               <Reveal key={prog.id} variant="fade-up" delay={idx * 70} className="h-full">

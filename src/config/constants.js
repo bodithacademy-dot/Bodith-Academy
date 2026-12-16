@@ -66,9 +66,6 @@ export const ALL_SUBJECTS = [
 export const NAV_LINKS = [
   { label: "Home", href: "#hero" },
   { label: "Programs", href: "#programs" },
-  { label: "Subjects", href: "#subjects" },
-  { label: "Teachers", href: "#teachers" },
   { label: "About", href: "#about" },
-  { label: "FAQs", href: "#faqs" },
-  { label: "Contact", href: "#contact" }
+  { label: "FAQs", href: "#faqs" }
 ];

@@ -19,7 +19,7 @@ export default function Header({ onOpenDemoModal }) {
       }
 
       // Check active section
-      const sections = ['hero', 'programs', 'subjects', 'teachers', 'about', 'faqs', 'contact'];
+      const sections = ['hero', 'programs', 'about', 'faqs'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {

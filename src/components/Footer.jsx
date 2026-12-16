@@ -17,10 +17,10 @@ export default function Footer() {
   return (
     <footer className="bg-[#172B4D] text-slate-300 pt-16 pb-12 border-t border-[#244270]">
       <div className="container-custom">
-        
+
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#244270]">
-          
+
           {/* Col 1 & 2: Brand Info */}
           <Reveal variant="fade-scale" className="lg:col-span-2">
             <div className="logo-sheen inline-block bg-white rounded-2xl px-5 py-3.5 shadow-lg mb-5 hover:scale-[1.02] transition-transform duration-300">
@@ -39,9 +39,17 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => openWhatsAppChat(buildWhatsAppUrl())}
-                className="btn-whatsapp !py-2 !px-4 text-xs font-bold"
+                className="btn-whatsapp !py-3.5 !px-6 text-sm font-bold rounded-xl shadow-lg shadow-[#25D366]/25 inline-flex items-center gap-2.5 group"
+                aria-label="Chat with Bodith Academy on WhatsApp"
               >
-                Direct WhatsApp Contact
+                <svg className="w-5 h-5 fill-current shrink-0 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.796.814 3.181 0 5.768-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.748 0-3.393-.453-4.834-1.251l-5.166 1.353 1.378-5.035c-.885-1.488-1.378-3.218-1.378-5.067 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
+                </svg>
+                <span>Chat on WhatsApp</span>
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </button>
             </div>
           </Reveal>
@@ -105,10 +113,6 @@ export default function Footer() {
                 <span className="text-slate-400 block">Email Inquiries:</span>
                 <a href={`mailto:${BUSINESS_EMAIL}`} className="text-white font-semibold break-all hover:text-[#F28C28] transition-colors">{BUSINESS_EMAIL}</a>
               </p>
-              <p>
-                <span className="text-slate-400 block">Class Timing Hours:</span>
-                <span className="text-slate-200">Mon–Sat: 10:00 AM – 9:00 PM IST</span>
-              </p>
               <div className="pt-2">
                 <a
                   href="#book-demo"
@@ -127,20 +131,6 @@ export default function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             © {currentYear} {BRAND_CONFIG.BRAND_NAME} — {BRAND_CONFIG.TAGLINE}. All rights reserved.
-          </div>
-
-          <div className="flex items-center gap-6">
-            <span className="hover:text-slate-400 cursor-pointer">
-              Privacy Policy (Placeholder)
-            </span>
-            <span>·</span>
-            <span className="hover:text-slate-400 cursor-pointer">
-              Terms of Service (Placeholder)
-            </span>
-            <span>·</span>
-            <span className="text-slate-600">
-              Frontend Lead Generation Prototype
-            </span>
           </div>
         </div>
 

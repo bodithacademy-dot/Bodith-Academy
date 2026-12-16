@@ -4,7 +4,7 @@ import { buildDemoWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 import simpleLogo from '../Asserts/Bodith logo 1.jpeg';
 import Reveal from './Reveal';
 
-export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) {
+export default function DemoBookingForm({ prefilledProgram }) {
   const [formData, setFormData] = useState({
     studentName: '',
     parentName: '',
@@ -23,7 +23,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState(null);
 
-  // Update form if prefilledProgram or prefilledTeacher arrives
+  // Update form if prefilledProgram arrives
   React.useEffect(() => {
     if (prefilledProgram) {
       setFormData((prev) => ({
@@ -35,22 +35,13 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
     }
   }, [prefilledProgram]);
 
-  React.useEffect(() => {
-    if (prefilledTeacher) {
-      setFormData((prev) => ({
-        ...prev,
-        subject: prefilledTeacher.subjects?.[0] || prev.subject
-      }));
-    }
-  }, [prefilledTeacher]);
-
   // Dependent subject list based on selected grade
   const availableSubjects = useMemo(() => {
     const numGrade = parseInt(formData.grade, 10);
     if (numGrade >= 11) {
       return ['Mathematics', 'Physics', 'Biology (Botany & Zoology)'];
     } else if (numGrade >= 9) {
-      return ['Mathematics', 'Physics'];
+      return ['Mathematics', 'Physics', 'Biology', 'Economics'];
     } else {
       return ['Mathematics', 'Science'];
     }
@@ -123,10 +114,25 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
     if (name === 'mobile') {
       nextValue = value.replace(/\D/g, '').slice(0, 10);
     }
-    setFormData((prev) => ({
-      ...prev,
-      [name]: nextValue
-    }));
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [name]: nextValue
+      };
+      if (name === 'grade') {
+        const g = parseInt(nextValue, 10);
+        const allowed =
+          g >= 11
+            ? ['Mathematics', 'Physics', 'Biology (Botany & Zoology)']
+            : g >= 9
+            ? ['Mathematics', 'Physics', 'Biology', 'Economics']
+            : ['Mathematics', 'Science'];
+        if (!allowed.includes(prev.subject)) {
+          updated.subject = allowed[0];
+        }
+      }
+      return updated;
+    });
 
     // Clear specific error on change
     if (errors[name]) {

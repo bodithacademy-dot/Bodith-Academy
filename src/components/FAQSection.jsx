@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FAQS_DATA } from '../data/faqs';
+import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 import Reveal from './Reveal';
 
 export default function FAQSection() {
@@ -81,13 +82,17 @@ export default function FAQSection() {
         {/* Still have questions banner */}
         <div className="text-center mt-12 text-sm text-slate-600">
           <span>Have a specific query not covered here? </span>
-          <a href="#contact" className="text-[#D97212] hover:text-[#172B4D] font-bold hover:underline">
-            Contact our academic team
-          </a>
-          <span> or </span>
           <a href="#book-demo" className="text-[#D97212] hover:text-[#172B4D] font-bold hover:underline">
             Request a Free Demo Session
           </a>
+          <span> or </span>
+          <button
+            type="button"
+            onClick={() => openWhatsAppChat(buildWhatsAppUrl())}
+            className="text-[#D97212] hover:text-[#172B4D] font-bold hover:underline cursor-pointer"
+          >
+            Chat with our Academic Team on WhatsApp
+          </button>
         </div>
 
       </div>

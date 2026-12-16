@@ -1,41 +1,21 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import CourseFinder from './components/CourseFinder';
 import ProgramsSection from './components/ProgramsSection';
-import SubjectsSection from './components/SubjectsSection';
 import BenefitsSection from './components/BenefitsSection';
 import HowItWorks from './components/HowItWorks';
-import TeachersSection from './components/TeachersSection';
 import AboutSection from './components/AboutSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import FAQSection from './components/FAQSection';
 import DemoBookingForm from './components/DemoBookingForm';
-import ContactSection from './components/ContactSection';
 import WhatsAppButton from './components/WhatsAppButton';
 import Footer from './components/Footer';
 
 export default function App() {
-  // Course finder filter state passed to ProgramsSection
-  const [finderFilters, setFinderFilters] = useState({
-    grade: '',
-    curriculum: '',
-    subject: ''
-  });
-
   // Track prefilled program when "Book Demo" is clicked on a card
   const [prefilledProgram, setPrefilledProgram] = useState(null);
-  const [prefilledTeacher] = useState(null);
 
-  // Handle when user clicks "View Courses" on a subject card
-  const handleSelectSubjectFilter = (subjectName) => {
-    setFinderFilters((prev) => ({
-      ...prev,
-      subject: subjectName
-    }));
-  };
-
-  // Handle when user clicks "Enquire / Book Demo" on a program card
+  // Handle when user clicks "Book Demo" on a program card
   const handleSelectProgramForDemo = (program) => {
     setPrefilledProgram(program);
     const demoEl = document.getElementById('book-demo');
@@ -54,21 +34,9 @@ export default function App() {
         {/* Hero Section */}
         <Hero />
 
-        {/* Quick Course Finder Bar */}
-        <CourseFinder
-          onFilterChange={setFinderFilters}
-          selectedFilters={finderFilters}
-        />
-
         {/* Programs Grid Section */}
         <ProgramsSection
-          activeFinderFilters={finderFilters}
           onSelectProgramForDemo={handleSelectProgramForDemo}
-        />
-
-        {/* Core Subjects We Teach */}
-        <SubjectsSection
-          onSelectSubjectFilter={handleSelectSubjectFilter}
         />
 
         {/* Why Choose Us: Teaching Methodology */}
@@ -76,9 +44,6 @@ export default function App() {
 
         {/* How It Works: 4-Step Process */}
         <HowItWorks />
-
-        {/* Meet Our Subject Experts */}
-        <TeachersSection />
 
         {/* About the Academy Platform */}
         <AboutSection />
@@ -90,13 +55,7 @@ export default function App() {
         <FAQSection />
 
         {/* Primary Lead Form: Book a Free Demo */}
-        <DemoBookingForm
-          prefilledProgram={prefilledProgram}
-          prefilledTeacher={prefilledTeacher}
-        />
-
-        {/* Contact Section */}
-        <ContactSection />
+        <DemoBookingForm prefilledProgram={prefilledProgram} />
       </main>
 
       {/* Refined Dark Footer */}

@@ -8,7 +8,7 @@ export default function AboutSection() {
     <section id="about" className="py-20 bg-white border-b border-slate-200/60 overflow-hidden">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Column: Large Complete Brand Logo Showcase (Col 5) */}
           <Reveal variant="fade-scale" className="lg:col-span-5 order-2 lg:order-1 relative">
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#172B4D]/8 via-transparent to-[#F28C28]/12 -z-10 blur-sm" aria-hidden="true" />
@@ -33,11 +33,11 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-base text-slate-600 leading-relaxed mb-6">
-              Founded on the belief that traditional overcrowded tuition centers fail students through passive lectures and rote memorization, {BRAND_CONFIG.BRAND_NAME} brings academic rigor into an intimate, interactive online studio environment.
+              At Bodith Academy, we believe every student deserves personal attention and the right support to succeed. Unlike traditional tuition centers, we focus on interactive online classes, clear explanations, and a better understanding of concepts rather than just memorizing answers.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8 w-full">
-              
+
               <div className="p-4 rounded-xl bg-[#FAF9F5] border border-slate-200/80">
                 <div className="w-8 h-8 rounded-lg bg-[#EEF2F7] text-[#172B4D] flex items-center justify-center font-bold text-sm mb-2.5">
                   1

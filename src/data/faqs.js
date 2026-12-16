@@ -11,13 +11,13 @@ export const FAQS_DATA = [
   },
   {
     id: "faq-2",
-    question: "Which curricula and boards are supported?",
+    question: "Which curriculums and boards are supported?",
     answer: "We support the Central Board of Secondary Education (CBSE), Indian Certificate of Secondary Education (ICSE / ISC), and Cambridge International (IGCSE / A-Levels). Lesson plans, worksheets, and assessment models are customized strictly to each board's curriculum requirements."
   },
   {
     id: "faq-3",
     question: "What subjects are available?",
-    answer: "We specialize in Mathematics (Grades 6–12), Science (Grades 6–8 covering Physics, Chemistry, and Biology), Physics (Grades 9–12), and Senior Secondary Biology – Botany & Zoology (Grades 11–12)."
+    answer: "We specialize in Mathematics (Grades 6–12), Science (Grades 6–8 covering Physics, Chemistry, and Biology), Physics (Grades 9–12), Biology (Grades 9–10 Secondary Biology & Grades 11–12 Botany & Zoology), and IGCSE Economics (Grades 9–10)."
   },
   {
     id: "faq-4",
@@ -32,7 +32,7 @@ export const FAQS_DATA = [
   {
     id: "faq-6",
     question: "How do we choose the right program for our child?",
-    answer: "Use our interactive Course Finder at the top of this page to select your child's current grade, school board, and subject. Once you submit a demo request, our senior academic counselor will connect with you to review your child's learning goals, test calendar, and suggest the most suitable cohort or 1-on-1 plan."
+    answer: "Explore our Programs & Tuition Batches section above by grade tier or board, and submit a free demo request. Once you submit the form, our senior academic counselor will connect with you to review your child's learning goals, test calendar, and suggest the most suitable cohort or 1-on-1 plan."
   },
   {
     id: "faq-7",

@@ -68,7 +68,7 @@ export const SUBJECTS_DATA = [
     name: "Biology (Botany & Zoology)",
     filterKey: "Biology",
     tagline: "Life Sciences, Diagrams & NCERT Mastery",
-    grades: "Grades 11 to 12",
+    grades: "Grades 9 to 12",
     icon: "Leaf",
     badge: "Senior Stream",
     accentColor: "teal",

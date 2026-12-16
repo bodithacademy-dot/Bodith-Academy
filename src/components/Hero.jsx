@@ -1,6 +1,7 @@
 import React from 'react';
 import { BRAND_CONFIG } from '../config/constants';
 import { useDesktopTilt } from '../hooks/useScrollReveal';
+import heroImg from '../Asserts/Hero section img 2.jpeg';
 
 export default function Hero() {
   const { tilt, handleMouseMove, handleMouseLeave } = useDesktopTilt(3.5);
@@ -53,6 +54,8 @@ export default function Hero() {
               <span className="font-semibold text-[#172B4D]">Science</span>
               <span className="text-[#F28C28] font-bold">·</span>
               <span className="font-semibold text-[#172B4D]">Biology</span>
+              <span className="text-[#F28C28] font-bold">·</span>
+              <span className="font-semibold text-[#172B4D]">Economics</span>
             </div>
 
             {/* CTA Action Buttons */}
@@ -130,8 +133,8 @@ export default function Hero() {
               }}
             >
               <img
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
-                alt="High school student learning online with tutor via laptop"
+                src={heroImg}
+                alt="Online mathematics live class workspace with interactive whiteboard and study materials"
                 className="w-full h-[440px] sm:h-[480px] object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="eager"
               />
@@ -170,7 +173,7 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#172B4D]">1:1 Cohort or 1:6</p>
+                  <p className="text-xs font-bold text-[#172B4D]">1:1 Cohort to 1:6</p>
                   <p className="text-[10px] text-slate-500 leading-tight">Every doubt answered in real time</p>
                 </div>
               </div>

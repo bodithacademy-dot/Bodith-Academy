@@ -1,5 +1,6 @@
 import React from 'react';
 import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
+import Reveal from './Reveal';
 
 const SUBJECT_EXPERTS = [
   {
@@ -8,7 +9,7 @@ const SUBJECT_EXPERTS = [
     grades: "Grades 6–12",
     tagline: "Logic, concepts & problem-solving",
     description:
-      "Experienced mathematics educators specialising in conceptual clarity, logical reasoning, problem-solving, and board examination preparation.",
+      "Experienced mathematics educators specializing in conceptual clarity, logical reasoning, problem-solving, and board examination preparation.",
     color: "navy",
     icon: (
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -58,7 +59,7 @@ const SUBJECT_EXPERTS = [
     grades: "Grades 11–12",
     tagline: "Botany & Zoology",
     description:
-      "Specialised biology educators covering Botany and Zoology with detailed explanations, biological diagrams, scientific concepts, and examination-focused preparation.",
+      "Specialized biology educators covering Botany and Zoology with detailed explanations, biological diagrams, scientific concepts, and examination-focused preparation.",
     color: "teal",
     icon: (
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -131,33 +132,33 @@ export default function TeachersSection() {
       <div className="container-custom">
 
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <Reveal variant="fade-up" className="text-center max-w-2xl mx-auto mb-16">
           <span className="section-tag">Our Faculty</span>
           <h2 className="section-title">Our Subject Experts</h2>
           <p className="section-description mx-auto">
-            Experienced educators. Personalised learning. Stronger foundations. Our dedicated subject experts provide
+            Experienced educators. Personalized learning. Stronger foundations. Our dedicated subject experts provide
             concept-based teaching and structured academic support to help every student achieve their learning goals.
           </p>
-        </div>
+        </Reveal>
 
         {/* Subject Expert Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SUBJECT_EXPERTS.map((expert) => {
+          {SUBJECT_EXPERTS.map((expert, idx) => {
             const theme = COLOR_THEME[expert.color];
             return (
+              <Reveal key={expert.id} variant="fade-up" delay={idx * 80} className="h-full">
               <div
-                key={expert.id}
-                className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col overflow-hidden"
+                className="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#F28C28]/40 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full overflow-hidden"
               >
                 {/* Card Top Accent Bar */}
-                <div className={`h-1.5 w-full ${theme.dot}`} />
+                <div className={`h-1.5 w-full ${theme.dot} transition-all duration-300 group-hover:h-2`} />
 
                 {/* Card Body */}
                 <div className="p-7 flex flex-col flex-1">
 
                   {/* Icon + Available Badge Row */}
                   <div className="flex items-start justify-between mb-6">
-                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-colors duration-300 ${theme.iconBg} ${theme.icon} ${theme.iconHover}`}>
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 ${theme.iconBg} ${theme.icon} ${theme.iconHover}`}>
                       {expert.icon}
                     </div>
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1.5 ${theme.badge}`}>
@@ -209,12 +210,13 @@ export default function TeachersSection() {
 
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Bottom Trust Strip */}
-        <div className="mt-12 py-6 px-8 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Reveal variant="fade-up" delay={140} className="mt-12 py-6 px-8 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#EEF2F7] text-[#172B4D] flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -231,7 +233,7 @@ export default function TeachersSection() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Currently accepting enrollments for all subjects
           </div>
-        </div>
+        </Reveal>
 
       </div>
     </section>

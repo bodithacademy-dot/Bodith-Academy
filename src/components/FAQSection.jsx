@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FAQS_DATA } from '../data/faqs';
+import Reveal from './Reveal';
 
 export default function FAQSection() {
   const [openId, setOpenId] = useState('faq-1');
@@ -13,7 +14,7 @@ export default function FAQSection() {
       <div className="container-custom">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <Reveal variant="fade-up" className="text-center max-w-2xl mx-auto mb-16">
           <span className="section-tag">Got Questions?</span>
           <h2 className="section-title">
             Frequently Asked Questions
@@ -21,15 +22,15 @@ export default function FAQSection() {
           <p className="section-description mx-auto">
             Everything parents and students need to know about our batch sizes, teaching methodology, syllabus coverage, and demo class booking.
           </p>
-        </div>
+        </Reveal>
 
         {/* Accordion List */}
         <div className="max-w-3xl mx-auto space-y-4">
-          {FAQS_DATA.map((faq) => {
+          {FAQS_DATA.map((faq, idx) => {
             const isOpen = openId === faq.id;
             return (
+              <Reveal key={faq.id} variant="fade-up" delay={idx * 40}>
               <div
-                key={faq.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
                     ? 'border-[#F28C28]/45 bg-[#FFF9F2] shadow-sm'
@@ -59,15 +60,20 @@ export default function FAQSection() {
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={`faq-answer-${faq.id}`}
-                    className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-[#F28C28]/20 pt-4"
-                  >
-                    {faq.answer}
+                <div
+                  id={`faq-answer-${faq.id}`}
+                  data-open={isOpen}
+                  className="faq-grid-panel"
+                  aria-hidden={!isOpen}
+                >
+                  <div className="faq-grid-inner">
+                    <div className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-[#F28C28]/20 pt-4">
+                      {faq.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

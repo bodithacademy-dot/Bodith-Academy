@@ -161,12 +161,68 @@
 
     function buildWhatsAppUrl(message) {
       const cleanNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
-      const defaultMsg = "Hello Bodith Academy team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
-      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message || defaultMsg)}`;
+      const rawMsg = typeof message === 'string' && message.trim()
+        ? message
+        : "Hello Bodith Academy team! I would like to enquire about online tuition classes. Please share program details and schedule availability.";
+      const safeMsg = rawMsg.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').slice(0, 1500);
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(safeMsg)}`;
     }
 
     function openWhatsApp(url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
+      if (typeof url !== 'string' || !url.startsWith('https://wa.me/')) return;
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (win) win.opener = null;
+    }
+
+    function TransparentLogo({ src, alt, className = '' }) {
+      const [processedSrc, setProcessedSrc] = useState(null);
+      useEffect(() => {
+        let cancelled = false;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth, h = img.naturalHeight;
+            if (!w || !h) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const imageData = ctx.getImageData(0, 0, w, h);
+            const data = imageData.data;
+            const total = w * h;
+            const visited = new Uint8Array(total);
+            const queue = new Int32Array(total);
+            let head = 0, tail = 0;
+            const isNeutralWhite = (idx) => {
+              const p = idx * 4;
+              const minC = Math.min(data[p], data[p+1], data[p+2]);
+              const maxC = Math.max(data[p], data[p+1], data[p+2]);
+              return minC >= 235 && maxC - minC <= 18;
+            };
+            const enqueue = (idx) => {
+              if (!visited[idx] && isNeutralWhite(idx)) { visited[idx] = 1; queue[tail++] = idx; }
+            };
+            for (let x = 0; x < w; x++) { enqueue(x); enqueue((h - 1) * w + x); }
+            for (let y = 0; y < h; y++) { enqueue(y * w); enqueue(y * w + (w - 1)); }
+            while (head < tail) {
+              const idx = queue[head++];
+              data[idx * 4 + 3] = 0;
+              const x = idx % w, y = (idx - x) / w;
+              if (x > 0) enqueue(idx - 1);
+              if (x < w - 1) enqueue(idx + 1);
+              if (y > 0) enqueue(idx - w);
+              if (y < h - 1) enqueue(idx + w);
+            }
+            ctx.putImageData(imageData, 0, 0);
+            const url = canvas.toDataURL('image/png');
+            if (!cancelled) setProcessedSrc(url);
+          } catch {}
+        };
+        img.src = src;
+        return () => { cancelled = true; };
+      }, [src]);
+      return <img src={processedSrc || src} alt={alt} className={`${className} ${processedSrc ? '' : 'mix-blend-multiply'}`.trim()} />;
     }
 
     // Datasets
@@ -329,20 +385,22 @@
       {
         id: "science",
         name: "Science (Chem & Bio)",
+        filterKey: "Science",
         tagline: "Inquiry, Reactions & Life Systems",
-        grades: "Grades 6 to 10",
-        description: "Connect chemical equations, cellular biology, and environmental science through diagrammatic notes and practical application examples.",
-        coreTopics: ["Chemical Reactions, Acids & Bases", "Periodic Table & Chemical Bonding", "Life Processes & Genetics", "Human Physiology & Ecosystems"],
+        grades: "Grades 6 to 8",
+        description: "Connect Physics, Chemistry, and Biology foundations through real-world demonstrations, visual diagrams, and curiosity-driven exploration.",
+        coreTopics: ["Force, Motion, Light & Basic Circuits", "Chemical Reactions, Acids & Bases", "Cell Biology & Human Systems", "Scientific Reasoning & Quizzes"],
         image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80"
       },
       {
-        id: "social-studies",
-        name: "Social Studies",
-        tagline: "Civilization, Earth & Governance",
-        grades: "Grades 6 to 10",
-        description: "Engage with history as an unfolding story, understand geography through spatial map drills, and grasp democratic civics with clarity.",
-        coreTopics: ["Modern World & National History", "Physical Geography & Resources", "Democratic Politics & Constitution", "Economic Development & Sectors"],
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+        id: "biology",
+        name: "Biology (Botany & Zoology)",
+        filterKey: "Biology",
+        tagline: "Life Sciences, Diagrams & NCERT Mastery",
+        grades: "Grades 11 to 12",
+        description: "Develop deep biological understanding across Botany and Zoology with detailed labelled diagrams, process walkthroughs, and board-focused revision.",
+        coreTopics: ["Plant Physiology & Reproduction", "Genetics, Inheritance & Evolution", "Human Physiology & Diversity", "Ecology & NCERT Deep Dives"],
+        image: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80"
       }
     ];
 
@@ -549,37 +607,45 @@
           
           {/* Header */}
           <header className="sticky top-0 z-50 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-slate-200/80 py-4">
-            <div className="container-custom flex items-center justify-between">
-              <a href="#hero" className="flex items-center gap-2.5">
-                <img src={BRAND_LOGO} alt={`${BRAND_NAME} icon`} className="h-10 w-10 sm:h-11 sm:w-11 object-contain mix-blend-multiply" />
-                <div>
+            <div className="container-custom flex items-center justify-between gap-4 xl:gap-8">
+              <a href="#hero" className="flex items-center gap-2.5 shrink-0">
+                <TransparentLogo src={BRAND_LOGO} alt={`${BRAND_NAME} logo`} className="h-10 w-10 sm:h-11 sm:w-11 object-contain" />
+                <div className="whitespace-nowrap">
                   <span className="font-heading font-extrabold text-xl text-[#172B4D] tracking-tight">{BRAND_NAME}</span>
                   <span className="text-[10px] font-serif italic text-[#D97212] block -mt-1">{BRAND_TAGLINE}</span>
                 </div>
               </a>
 
-              <nav className="hidden lg:flex items-center gap-1">
-                {['Home', 'Programs', 'Subjects', 'Why Us', 'Our Teachers', 'About', 'FAQs', 'Contact'].map((item) => (
+              <nav className="hidden lg:flex items-center gap-2 xl:gap-5">
+                {[
+                  { label: 'Home', id: 'hero' },
+                  { label: 'Programs', id: 'programs' },
+                  { label: 'Subjects', id: 'subjects' },
+                  { label: 'Teachers', id: 'our-teachers' },
+                  { label: 'About', id: 'about' },
+                  { label: 'FAQs', id: 'faqs' },
+                  { label: 'Contact', id: 'contact' }
+                ].map((item) => (
                   <button
-                    key={item}
-                    onClick={() => scrollTo(item.toLowerCase().replace(' ', '-'))}
-                    className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-[#172B4D] hover:bg-[#EEF2F7]"
+                    key={item.label}
+                    onClick={() => scrollTo(item.id)}
+                    className="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-[#172B4D] hover:bg-[#EEF2F7] whitespace-nowrap transition-colors"
                   >
-                    {item}
+                    {item.label}
                   </button>
                 ))}
               </nav>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 shrink-0">
                 <button
                   onClick={() => openWhatsApp(buildWhatsAppUrl())}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg whitespace-nowrap shrink-0"
                 >
                   <span>WhatsApp</span>
                 </button>
                 <button
                   onClick={() => scrollTo('book-demo')}
-                  className="btn-accent text-xs sm:text-sm !py-2.5 !px-5"
+                  className="btn-accent text-xs sm:text-sm !py-2.5 !px-5 whitespace-nowrap shrink-0"
                 >
                   Book Free Demo
                 </button>
@@ -608,7 +674,7 @@
                   </h1>
 
                   <p className="text-lg text-slate-600 leading-relaxed mb-6 max-w-xl">
-                    Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curricula. Build strong concepts, gain confidence, and achieve your academic goals with expert guidance.
+                    Personalized online tuition for Grades 6–12 across CBSE, ICSE, and IGCSE curriculum boards. Build strong concepts, gain confidence, and achieve your academic goals with expert guidance.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 py-2.5 px-4 rounded-xl bg-white/80 border border-[#172B4D]/12 text-xs sm:text-sm text-slate-700 mb-8">
@@ -694,8 +760,8 @@
                       <option value="">All Subjects</option>
                       <option value="Mathematics">Mathematics</option>
                       <option value="Physics">Physics</option>
-                      <option value="Science">Science (Chem/Bio)</option>
-                      <option value="Social Studies">Social Studies</option>
+                      <option value="Science">Science</option>
+                      <option value="Biology">Biology (Botany & Zoology)</option>
                     </select>
                   </div>
 
@@ -829,7 +895,7 @@
 
                     <button
                       onClick={() => {
-                        setFinderFilters({ ...finderFilters, subject: sub.name });
+                        setFinderFilters({ ...finderFilters, subject: sub.filterKey || sub.name });
                         scrollTo('programs');
                       }}
                       className="text-xs font-bold text-[#172B4D] hover:text-[#D97212] hover:underline flex items-center gap-1"
@@ -881,7 +947,9 @@
                 <p className="section-description mx-auto">4 simple steps to commence weekly structured online tuition.</p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="relative">
+                <div className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 border-t-2 border-dashed border-[#F28C28]/45 pointer-events-none z-0"></div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
                 {[
                   { step: "1", title: "Choose Grade & Board", desc: "Select Grade (6–12) and board (CBSE, ICSE, Cambridge)." },
                   { step: "2", title: "Explore Programs", desc: "Browse foundation, board mastery, or 1-on-1 cohorts." },
@@ -896,6 +964,7 @@
                     <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           </section>
@@ -1168,8 +1237,8 @@
                         >
                           <option value="Mathematics">Mathematics</option>
                           <option value="Physics">Physics</option>
-                          <option value="Science">Science (Chem/Bio)</option>
-                          <option value="Social Studies">Social Studies</option>
+                          <option value="Science">Science</option>
+                          <option value="Biology (Botany & Zoology)">Biology (Botany & Zoology)</option>
                         </select>
                       </div>
                     </div>

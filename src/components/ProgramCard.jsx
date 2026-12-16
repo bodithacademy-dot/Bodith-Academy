@@ -8,7 +8,7 @@ export default function ProgramCard({ program, onEnquire }) {
   };
 
   return (
-    <div className="flex flex-col bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+    <div className="flex flex-col h-full bg-white rounded-2xl border border-slate-200/80 hover:border-[#F28C28]/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1.5">
       
       {/* Thumbnail with overlay tags */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
@@ -82,7 +82,7 @@ export default function ProgramCard({ program, onEnquire }) {
         </div>
 
         {/* Format & Enquire Button */}
-        <div className="pt-4 border-t border-slate-100">
+        <div className="pt-4 border-t border-slate-100 mt-auto">
           <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-3">
             <svg className="w-3.5 h-3.5 text-[#F28C28]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />

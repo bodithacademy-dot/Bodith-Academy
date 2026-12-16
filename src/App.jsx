@@ -45,7 +45,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-slate-900 selection:bg-indigo-600 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#172B4D] selection:bg-[#172B4D] selection:text-white">
       {/* Top Sticky Header */}
       <Header />
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { TESTIMONIALS_DATA } from '../data/testimonials';
+import Reveal from './Reveal';
 
 export default function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -17,7 +18,7 @@ export default function TestimonialsSection() {
       <div className="container-custom">
         
         {/* Section Header with Carousel Nav Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <Reveal variant="fade-up" className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-xl">
             <span className="section-tag">Parent & Student Voice</span>
             <h2 className="section-title">
@@ -51,7 +52,7 @@ export default function TestimonialsSection() {
               </svg>
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* Testimonials Carousel Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -61,8 +62,8 @@ export default function TestimonialsSection() {
             const item = TESTIMONIALS_DATA[index];
             return (
               <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-slate-200/90 p-8 shadow-sm flex flex-col justify-between transition-all duration-300"
+                key={`${item.id}-${currentIndex}`}
+                className="animate-testimonial-in bg-white rounded-2xl border border-slate-200/90 hover:border-[#F28C28]/35 p-8 shadow-sm hover:shadow-lg flex flex-col justify-between transition-all duration-300"
               >
                 <div>
                   {/* Rating Stars & Tag */}

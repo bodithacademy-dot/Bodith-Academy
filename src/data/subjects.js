@@ -1,17 +1,18 @@
 /**
- * Subjects We Teach - 4 core disciplines for Grades 6-12
+ * Subjects We Teach - 4 core disciplines aligned across Grades 6-12
  */
 
 export const SUBJECTS_DATA = [
   {
     id: "mathematics",
     name: "Mathematics",
+    filterKey: "Mathematics",
     tagline: "From Arithmetic to Advanced Calculus",
     grades: "Grades 6 to 12",
     icon: "Sigma",
     badge: "Most Enrolled",
-    accentColor: "indigo",
-    accentHex: "#4F46E5",
+    accentColor: "navy",
+    accentHex: "#172B4D",
     description: "Replace formula memorization with intuitive visual proofs, geometrical intuition, and systematic step-by-step problem-solving techniques.",
     coreTopics: [
       "Algebra, Polynomials & Quadratic Equations",
@@ -25,13 +26,14 @@ export const SUBJECTS_DATA = [
   {
     id: "physics",
     name: "Physics",
+    filterKey: "Physics",
     tagline: "Principles of the Natural Universe",
-    grades: "Grades 8 to 12",
+    grades: "Grades 9 to 12",
     icon: "Atom",
     badge: "Concept Driven",
-    accentColor: "violet",
-    accentHex: "#7C3AED",
-    description: "Demystify complex physical laws with real-world analogies, interactive PhET simulations, and structured derivation walkthroughs.",
+    accentColor: "orange",
+    accentHex: "#F28C28",
+    description: "Demystify complex physical laws with real-world analogies, interactive simulations, and structured numerical derivation walkthroughs.",
     coreTopics: [
       "Kinematics & Newtonian Mechanics",
       "Work, Energy, Power & Gravitation",
@@ -44,39 +46,41 @@ export const SUBJECTS_DATA = [
   {
     id: "science",
     name: "Science (Chem & Bio)",
+    filterKey: "Science",
     tagline: "Inquiry, Reactions & Life Systems",
-    grades: "Grades 6 to 10",
+    grades: "Grades 6 to 8",
     icon: "FlaskConical",
     badge: "Inquiry Based",
-    accentColor: "teal",
-    accentHex: "#0D9488",
-    description: "Connect chemical equations, cellular biology, and environmental science through diagrammatic notes and practical application examples.",
+    accentColor: "emerald",
+    accentHex: "#059669",
+    description: "Connect Physics, Chemistry, and Biology foundations through real-world demonstrations, visual diagrams, and curiosity-driven exploration.",
     coreTopics: [
-      "Chemical Reactions, Acids, Bases & Salts",
-      "Periodic Table Trends & Chemical Bonding",
-      "Life Processes, Genetics & Cell Biology",
-      "Human Physiology & Environmental Ecosystems"
+      "Force, Motion, Light & Basic Circuits",
+      "Chemical Reactions, Acids, Bases & Matter",
+      "Cell Biology, Nutrition & Human Systems",
+      "Scientific Reasoning & Application Quizzes"
     ],
     curriculaCovered: "CBSE · ICSE · Cambridge Lower Secondary",
     image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80"
   },
   {
-    id: "social-studies",
-    name: "Social Studies",
-    tagline: "Civilization, Earth & Governance",
-    grades: "Grades 6 to 10",
-    icon: "Globe2",
-    badge: "Narrative & Maps",
-    accentColor: "amber",
-    accentHex: "#D97706",
-    description: "Engage with history as an unfolding story, understand geography through spatial map drills, and grasp democratic civics with clarity.",
+    id: "biology",
+    name: "Biology (Botany & Zoology)",
+    filterKey: "Biology",
+    tagline: "Life Sciences, Diagrams & NCERT Mastery",
+    grades: "Grades 11 to 12",
+    icon: "Leaf",
+    badge: "Senior Stream",
+    accentColor: "teal",
+    accentHex: "#0D9488",
+    description: "Develop deep biological understanding across Botany and Zoology with detailed labelled diagrams, process walkthroughs, and board-focused revision.",
     coreTopics: [
-      "Modern World & Indian National History",
-      "Physical Geography, Climate & Natural Resources",
-      "Democratic Politics, Constitution & Judiciary",
-      "Economic Development, Sectors & Money Systems"
+      "Plant Physiology, Morphology & Reproduction",
+      "Genetics, Molecular Inheritance & Evolution",
+      "Human Physiology & Animal Diversity",
+      "Ecology, Biotechnology & NCERT Deep Dives"
     ],
-    curriculaCovered: "CBSE · ICSE Board",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    curriculaCovered: "CBSE · ICSE/ISC · IGCSE",
+    image: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80"
   }
 ];

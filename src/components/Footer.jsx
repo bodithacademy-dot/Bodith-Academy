@@ -2,6 +2,7 @@ import React from 'react';
 import { BRAND_CONFIG, NAV_LINKS, BUSINESS_PHONE, BUSINESS_PHONE_RAW, BUSINESS_EMAIL, SOCIAL_LINKS } from '../config/constants';
 import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 import brandLogo from '../Asserts/Artboard 1 copy-100.jpg.jpeg';
+import Reveal from './Reveal';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -21,8 +22,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#244270]">
           
           {/* Col 1 & 2: Brand Info */}
-          <div className="lg:col-span-2">
-            <div className="inline-block bg-white rounded-2xl px-5 py-3.5 shadow-lg mb-5">
+          <Reveal variant="fade-scale" className="lg:col-span-2">
+            <div className="logo-sheen inline-block bg-white rounded-2xl px-5 py-3.5 shadow-lg mb-5 hover:scale-[1.02] transition-transform duration-300">
               <img
                 src={brandLogo}
                 alt={`${BRAND_CONFIG.BRAND_NAME} — ${BRAND_CONFIG.TAGLINE}`}
@@ -31,7 +32,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-slate-300 mb-6 max-w-sm leading-relaxed">
-              Premium online tutoring dedicated to Grades 6–12 across CBSE, ICSE, and Cambridge IGCSE curricula. Cultivating strong conceptual fundamentals, independent problem-solving skills, and academic confidence.
+              Premium online tutoring dedicated to Grades 6–12 across CBSE, ICSE, and Cambridge IGCSE curriculum boards. Cultivating strong conceptual fundamentals, independent problem-solving skills, and academic confidence.
             </p>
 
             <div className="flex items-center gap-3">
@@ -43,7 +44,7 @@ export default function Footer() {
                 Direct WhatsApp Contact
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Col 3: Quick Navigation */}
           <div>

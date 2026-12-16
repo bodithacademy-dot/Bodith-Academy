@@ -1,5 +1,6 @@
 import React from 'react';
 import simpleLogo from '../Asserts/Bodith logo 1.jpeg';
+import Reveal from './Reveal';
 
 const STEPS = [
   {
@@ -39,7 +40,7 @@ export default function HowItWorks() {
       <div className="container-custom">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <Reveal variant="fade-up" className="text-center max-w-2xl mx-auto mb-16">
           <span className="section-tag">Smooth Enrollment Journey</span>
           <h2 className="section-title">
             How It Works
@@ -47,19 +48,21 @@ export default function HowItWorks() {
           <p className="section-description mx-auto">
             A straightforward, parent-friendly 4-step path from your first enquiry to structured weekly classroom sessions.
           </p>
-        </div>
+        </Reveal>
 
-        {/* 4 Connected Process Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        {/* 4 Connected Process Cards with Desktop Timeline Track */}
+        <div className="relative">
+          <div className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 border-t-2 border-dashed border-[#F28C28]/45 pointer-events-none z-0" aria-hidden="true" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
           
           {STEPS.map((step, index) => (
+            <Reveal key={step.num} variant="fade-up" delay={index * 90} className="h-full">
             <div
-              key={step.num}
-              className="relative flex flex-col bg-[#FAF9F5] rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow group"
+              className="relative flex flex-col h-full bg-[#FAF9F5] rounded-2xl p-6 border border-slate-200/80 hover:border-[#F28C28]/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
             >
               {/* Step Number Monogram */}
               <div className="flex items-center justify-between mb-5">
-                <div className="w-11 h-11 rounded-xl bg-[#172B4D] text-white font-heading font-extrabold text-lg flex items-center justify-center shadow group-hover:bg-[#F28C28] group-hover:text-[#172B4D] transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-[#172B4D] text-white font-heading font-extrabold text-lg flex items-center justify-center shadow group-hover:bg-[#F28C28] group-hover:text-[#172B4D] group-hover:scale-110 transition-all duration-300">
                   {step.num}
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -83,12 +86,14 @@ export default function HowItWorks() {
                 <span>{step.highlight}</span>
               </div>
             </div>
+            </Reveal>
           ))}
 
         </div>
+        </div>
 
         {/* Bottom CTA Banner */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#EEF2F7]/80 border border-[#172B4D]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Reveal variant="fade-up" delay={150} className="mt-12 p-6 rounded-2xl bg-[#EEF2F7]/80 border border-[#172B4D]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-center sm:text-left">
             <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center p-1.5 shrink-0">
               <img
@@ -115,7 +120,7 @@ export default function HowItWorks() {
           >
             Schedule Free Demo
           </button>
-        </div>
+        </Reveal>
 
       </div>
     </section>

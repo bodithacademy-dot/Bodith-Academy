@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 
 const BENEFITS = [
   {
@@ -87,7 +88,7 @@ export default function BenefitsSection() {
       <div className="container-custom">
         
         {/* Section Header */}
-        <div className="max-w-2xl mb-16">
+        <Reveal variant="fade-up" className="max-w-2xl mb-16">
           <span className="section-tag">Teaching Methodology</span>
           <h2 className="section-title">
             Why Choose Our Academic Mentorship?
@@ -95,18 +96,18 @@ export default function BenefitsSection() {
           <p className="section-description">
             We focus on authentic conceptual understanding and disciplined study habits rather than unrealistic marketing claims. Here is how our daily pedagogy works:
           </p>
-        </div>
+        </Reveal>
 
         {/* Asymmetrical Editorial Benefits Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {BENEFITS.map((item) => (
+          {BENEFITS.map((item, idx) => (
+            <Reveal key={item.step} variant="fade-up" delay={idx * 70} className="h-full">
             <div
-              key={item.step}
-              className="bg-white rounded-2xl border border-slate-200/90 p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+              className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#F28C28]/40 p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between h-full group hover:-translate-y-1.5"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-[#EEF2F7] border border-[#172B4D]/10 text-[#172B4D] flex items-center justify-center group-hover:bg-[#172B4D] group-hover:text-[#F28C28] transition-colors">
+                  <div className="w-12 h-12 rounded-xl bg-[#EEF2F7] border border-[#172B4D]/10 text-[#172B4D] flex items-center justify-center group-hover:bg-[#172B4D] group-hover:text-[#F28C28] group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
                     {item.icon}
                   </div>
                   <span className="font-heading font-extrabold text-2xl text-slate-200 group-hover:text-[#F28C28]/45 transition-colors">
@@ -136,6 +137,7 @@ export default function BenefitsSection() {
                 <span>Curriculum aligned & diagnostic tested</span>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 

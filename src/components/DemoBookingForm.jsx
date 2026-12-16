@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { GRADES, CURRICULA, BRAND_CONFIG } from '../config/constants';
 import { buildDemoWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
 import simpleLogo from '../Asserts/Bodith logo 1.jpeg';
+import Reveal from './Reveal';
 
 export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) {
   const [formData, setFormData] = useState({
@@ -59,14 +60,20 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
   const validate = () => {
     const errs = {};
 
-    if (!formData.studentName.trim()) {
+    const trimmedStudent = formData.studentName.trim();
+    if (!trimmedStudent) {
       errs.studentName = 'Student name is required.';
-    } else if (formData.studentName.trim().length < 2) {
+    } else if (trimmedStudent.length < 2) {
       errs.studentName = 'Please enter a valid name (min 2 characters).';
+    } else if (trimmedStudent.length > 80) {
+      errs.studentName = 'Name must be 80 characters or fewer.';
     }
 
-    if (!formData.parentName.trim()) {
+    const trimmedParent = formData.parentName.trim();
+    if (!trimmedParent) {
       errs.parentName = 'Parent/Guardian name is required.';
+    } else if (trimmedParent.length > 80) {
+      errs.parentName = 'Parent name must be 80 characters or fewer.';
     }
 
     // Indian 10-digit mobile number validation (starts with 6,7,8,9)
@@ -79,22 +86,27 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim()) {
+    const trimmedEmail = formData.email.trim();
+    if (!trimmedEmail) {
       errs.email = 'Email address is required for sending class links.';
-    } else if (!emailRegex.test(formData.email.trim())) {
+    } else if (trimmedEmail.length > 120 || !emailRegex.test(trimmedEmail)) {
       errs.email = 'Please enter a valid email address.';
     }
 
-    if (!formData.grade) {
-      errs.grade = 'Please select student grade.';
+    if (!GRADES.some((g) => g.value === formData.grade)) {
+      errs.grade = 'Please select a valid student grade.';
     }
 
-    if (!formData.curriculum) {
-      errs.curriculum = 'Please select school curriculum / board.';
+    if (!CURRICULA.some((c) => c.id === formData.curriculum)) {
+      errs.curriculum = 'Please select a valid school curriculum / board.';
     }
 
-    if (!formData.subject) {
-      errs.subject = 'Please select target subject.';
+    if (!availableSubjects.includes(formData.subject)) {
+      errs.subject = 'Please select a valid target subject.';
+    }
+
+    if (formData.preferredDate && !/^\d{4}-\d{2}-\d{2}$/.test(formData.preferredDate)) {
+      errs.preferredDate = 'Please select a valid date.';
     }
 
     if (!formData.consent) {
@@ -107,9 +119,13 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    let nextValue = type === 'checkbox' ? checked : value;
+    if (name === 'mobile') {
+      nextValue = value.replace(/\D/g, '').slice(0, 10);
+    }
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: nextValue
     }));
 
     // Clear specific error on change
@@ -159,8 +175,10 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
   const todayString = new Date().toISOString().split('T')[0];
 
   return (
-    <section id="book-demo" className="py-24 bg-[#FAF9F5] border-b border-slate-200/60 relative overflow-hidden">
-      
+    <section id="book-demo" className="py-24 bg-[#FAF9F5] relative overflow-hidden">
+      <div className="section-hairline absolute top-0 left-0 right-0" aria-hidden="true" />
+      <div className="section-hairline absolute bottom-0 left-0 right-0" aria-hidden="true" />
+
       {/* Decorative Background Gradient Orbs */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-r from-[#172B4D]/10 via-[#F28C28]/15 to-amber-100/25 blur-3xl rounded-full -z-10 pointer-events-none" />
 
@@ -168,8 +186,8 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
         <div className="max-w-4xl mx-auto">
           
           {/* Header Info */}
-          <div className="text-center mb-12">
-            <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-2 mx-auto mb-4 flex items-center justify-center">
+          <Reveal variant="fade-up" className="text-center mb-12">
+            <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-2 mx-auto mb-4 flex items-center justify-center hover:scale-105 transition-transform duration-300">
               <img
                 src={simpleLogo}
                 alt={BRAND_CONFIG.BRAND_NAME}
@@ -186,10 +204,10 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
             <p className="section-description mx-auto">
               Experience our live digital whiteboard, meet a senior subject tutor, and receive a free baseline diagnostic assessment. No payment details required.
             </p>
-          </div>
+          </Reveal>
 
           {/* Form Card */}
-          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-10 md:p-12 relative">
+          <Reveal variant="fade-up" delay={100} className="bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-10 md:p-12 relative">
             
             {/* Prefilled Banner Notification if passed */}
             {prefilledProgram && !isSubmitted && (
@@ -225,6 +243,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       value={formData.studentName}
                       onChange={handleChange}
                       placeholder="e.g. Aryan Sharma"
+                      maxLength="80"
                       className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl border transition-all ${
                         errors.studentName
                           ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
@@ -248,6 +267,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       value={formData.parentName}
                       onChange={handleChange}
                       placeholder="e.g. Meera Sharma"
+                      maxLength="80"
                       className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl border transition-all ${
                         errors.parentName
                           ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
@@ -305,6 +325,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="parent.name@example.com"
+                      maxLength="120"
                       className={`w-full bg-slate-50/70 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl border transition-all ${
                         errors.email
                           ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
@@ -561,7 +582,7 @@ export default function DemoBookingForm({ prefilledProgram, prefilledTeacher }) 
               </div>
             )}
 
-          </div>
+          </Reveal>
 
         </div>
       </div>

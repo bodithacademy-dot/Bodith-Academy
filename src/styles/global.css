@@ -1,51 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ==========================================================================
-   EduNexa Design System — Premium Editorial Education Aesthetic
-   Inspired by modern editorial typography, generous whitespace & refined layering
+   Bodith Academy Design System — Navy (#172B4D) & Warm Saffron Orange (#F28C28)
+   Typography: Manrope (Primary) + Noto Serif (Supporting Editorial Serif)
    ========================================================================== */
 
 :root {
-  /* Color Palette */
+  /* Preserved Warm Editorial Backgrounds */
   --bg-primary: #FAF9F5;
   --bg-secondary: #F3F1EB;
   --bg-card: #FFFFFF;
-  --bg-dark: #0A0F1D;
-  --bg-dark-card: #131B2E;
+  --bg-dark: #172B4D;
+  --bg-dark-card: #1F3760;
 
   /* Typography Colors */
-  --text-primary: #0F172A;
+  --text-primary: #172B4D;
   --text-secondary: #475569;
   --text-muted: #64748B;
   --text-light: #94A3B8;
 
-  /* Brand Accents */
-  --primary: #4F46E5;
-  --primary-hover: #4338CA;
-  --primary-light: #EEF2FF;
-  --primary-glow: rgba(79, 70, 229, 0.25);
-  
-  --secondary: #7C3AED;
-  --secondary-light: #F5F3FF;
-  
+  /* Brand Palette: Primary Navy (#172B4D) & Supporting Orange (#F28C28) */
+  --primary: #172B4D;
+  --primary-hover: #10203B;
+  --primary-light: #EEF2F7;
+  --primary-glow: rgba(23, 43, 77, 0.25);
+
+  --accent: #F28C28;
+  --accent-hover: #DF7916;
+  --accent-text: #C96A0E;
+  --accent-light: #FFF4E8;
+  --accent-glow: rgba(242, 140, 40, 0.28);
+
   --accent-amber: #D97706;
   --accent-amber-light: #FEF3C7;
-  
+
   --accent-emerald: #059669;
   --accent-emerald-light: #D1FAE5;
 
   /* Borders & Shadows */
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-focus: rgba(79, 70, 229, 0.5);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
-  --shadow-hover: 0 20px 40px -8px rgba(79, 70, 229, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
-  --shadow-glow: 0 0 30px rgba(79, 70, 229, 0.2);
+  --border-subtle: rgba(23, 43, 77, 0.10);
+  --border-focus: rgba(242, 140, 40, 0.55);
+  --shadow-sm: 0 1px 3px rgba(23, 43, 77, 0.06);
+  --shadow-md: 0 4px 20px -2px rgba(23, 43, 77, 0.07), 0 2px 6px -1px rgba(23, 43, 77, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(23, 43, 77, 0.10), 0 4px 12px -2px rgba(23, 43, 77, 0.04);
+  --shadow-hover: 0 20px 40px -8px rgba(23, 43, 77, 0.14), 0 8px 16px -4px rgba(242, 140, 40, 0.08);
+  --shadow-glow: 0 0 30px rgba(242, 140, 40, 0.22);
 
   /* Radii */
   --radius-sm: 8px;
@@ -55,8 +58,9 @@
   --radius-full: 9999px;
 
   /* Font Families */
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Noto Serif', Georgia, Cambria, 'Times New Roman', serif;
 
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -95,6 +99,10 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
 p {
   color: var(--text-secondary);
 }
@@ -128,17 +136,17 @@ button, input, select, textarea {
 
 /* Glassmorphism Elements */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.75);
 }
 
 .glass-panel-dark {
-  background: rgba(19, 27, 46, 0.8);
+  background: rgba(23, 43, 77, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Custom Scrollbar */
@@ -156,19 +164,19 @@ button, input, select, textarea {
   background: #94A3B8;
 }
 
-/* Soft Radial Gradient Backgrounds */
+/* Soft Radial Gradient Backgrounds (Navy + Warm Orange Washes over #FAF9F5) */
 .hero-gradient-bg {
-  background: radial-gradient(circle at 10% 20%, rgba(238, 242, 255, 0.9) 0%, rgba(250, 249, 245, 0) 50%),
-              radial-gradient(circle at 90% 40%, rgba(245, 243, 255, 0.8) 0%, rgba(250, 249, 245, 0) 50%),
-              radial-gradient(circle at 50% 90%, rgba(254, 243, 199, 0.4) 0%, rgba(250, 249, 245, 0) 60%),
+  background: radial-gradient(circle at 12% 18%, rgba(23, 43, 77, 0.06) 0%, rgba(250, 249, 245, 0) 48%),
+              radial-gradient(circle at 88% 32%, rgba(242, 140, 40, 0.10) 0%, rgba(250, 249, 245, 0) 48%),
+              radial-gradient(circle at 50% 90%, rgba(254, 243, 199, 0.35) 0%, rgba(250, 249, 245, 0) 60%),
               var(--bg-primary);
 }
 
 .subtle-mesh-bg {
   background-color: var(--bg-primary);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.04) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.04) 0px, transparent 50%);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(23, 43, 77, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(242, 140, 40, 0.05) 0px, transparent 50%);
 }
 
 /* Animation Utilities */
@@ -207,6 +215,50 @@ button, input, select, textarea {
   }
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroMediaIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes filterPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes testimonialSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .animate-float-slow {
   animation: floatGentle 5s ease-in-out infinite;
 }
@@ -219,32 +271,172 @@ button, input, select, textarea {
   animation: ripple 2.2s infinite;
 }
 
-/* Premium Button Styles */
+.hero-stagger {
+  opacity: 0;
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 40ms; }
+.hero-stagger-2 { animation-delay: 120ms; }
+.hero-stagger-3 { animation-delay: 200ms; }
+.hero-stagger-4 { animation-delay: 280ms; }
+.hero-stagger-5 { animation-delay: 360ms; }
+.hero-stagger-6 { animation-delay: 440ms; }
+
+.hero-media-reveal {
+  opacity: 0;
+  animation: heroMediaIn 750ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+}
+
+.animate-filter-in {
+  animation: filterPop 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-testimonial-in {
+  animation: testimonialSlideIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll-Triggered Reveal Utilities */
+.reveal-base {
+  opacity: 0;
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up { transform: translateY(20px); }
+.reveal-fade-scale { transform: scale(0.96) translateY(12px); }
+.reveal-fade-left { transform: translateX(-20px); }
+.reveal-fade-right { transform: translateX(20px); }
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Editorial Logo Card Sheen Sweep */
+.logo-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(110deg, transparent 0%, rgba(242, 140, 40, 0.10) 45%, rgba(255, 255, 255, 0.65) 55%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.logo-sheen:hover::after {
+  transform: translateX(280%) skewX(-18deg);
+}
+
+/* Smooth CSS Grid FAQ Accordion */
+.faq-grid-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 250ms ease;
+}
+
+.faq-grid-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-grid-inner {
+  overflow: hidden;
+}
+
+/* Hairline Gradient Section Divider */
+.section-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(23, 43, 77, 0.14) 30%, rgba(242, 140, 40, 0.32) 50%, rgba(23, 43, 77, 0.14) 70%, transparent 100%);
+}
+
+/* Primary Navy CTA Button */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
   padding: 0.875rem 1.75rem;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   color: #FFFFFF;
-  background: linear-gradient(135deg, var(--primary) 0%, #4338CA 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, #172B4D 0%, #1F3760 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.35);
+  box-shadow: 0 4px 14px 0 rgba(23, 43, 77, 0.28);
   cursor: pointer;
   transition: all var(--transition-normal);
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%);
+  background: linear-gradient(135deg, #10203B 0%, #172B4D 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px 0 rgba(79, 70, 229, 0.45);
+  box-shadow: 0 8px 22px 0 rgba(23, 43, 77, 0.36);
 }
 
 .btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Supporting Orange High-Conversion CTA Button (#F28C28 + #172B4D crisp ink) */
+.btn-accent {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #172B4D;
+  background: linear-gradient(135deg, #F28C28 0%, #F79D45 100%);
+  border: 1px solid rgba(217, 114, 18, 0.25);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px 0 rgba(242, 140, 40, 0.35);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+}
+
+.btn-accent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-accent:hover::after {
+  left: 140%;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #E27D1B 0%, #F28C28 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px 0 rgba(242, 140, 40, 0.45);
+}
+
+.btn-accent:active {
   transform: translateY(0);
 }
 
@@ -267,11 +459,11 @@ button, input, select, textarea {
 }
 
 .btn-secondary:hover {
-  background-color: #F8FAFC;
-  border-color: #CBD5E1;
+  background-color: #FFF9F2;
+  border-color: rgba(242, 140, 40, 0.55);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  color: var(--primary);
+  color: #172B4D;
 }
 
 .btn-whatsapp {
@@ -305,7 +497,7 @@ button, input, select, textarea {
 .card-hover-effect:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  border-color: rgba(79, 70, 229, 0.25);
+  border-color: rgba(242, 140, 40, 0.35);
 }
 
 /* Badge & Tag */
@@ -315,7 +507,7 @@ button, input, select, textarea {
   gap: 0.5rem;
   padding: 0.375rem 0.875rem;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   border-radius: var(--radius-full);
@@ -328,15 +520,26 @@ button, input, select, textarea {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--accent-text);
   margin-bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-tag::before {
+  content: '';
   display: inline-block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--accent);
 }
 
 .section-title {
   font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 800;
+  line-height: 1.18;
   color: var(--text-primary);
   margin-bottom: 1rem;
 }
@@ -348,10 +551,10 @@ button, input, select, textarea {
 }
 
 .section-description {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   color: var(--text-secondary);
   max-width: 680px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* Accessibility: Reduced motion preference */
@@ -361,5 +564,11 @@ button, input, select, textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .hero-stagger,
+  .hero-media-reveal,
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BUSINESS_PHONE, BUSINESS_PHONE_RAW, BUSINESS_EMAIL, BUSINESS_LOCATION, BRAND_CONFIG } from '../config/constants';
-import { buildWhatsAppUrl, openWhatsAppChat } from '../utils/whatsapp';
+import { buildWhatsAppUrl, openWhatsAppChat, sanitizeMessageText } from '../utils/whatsapp';
+import Reveal from './Reveal';
 
 export default function ContactSection() {
   const [contactForm, setContactForm] = useState({
@@ -16,13 +17,33 @@ export default function ContactSection() {
 
   const validate = () => {
     const errs = {};
-    if (!contactForm.name.trim()) errs.name = 'Please provide your name.';
-    if (!contactForm.email.trim()) {
+    const trimmedName = contactForm.name.trim();
+    if (!trimmedName) {
+      errs.name = 'Please provide your name.';
+    } else if (trimmedName.length > 80) {
+      errs.name = 'Name must be 80 characters or fewer.';
+    }
+
+    const trimmedEmail = contactForm.email.trim();
+    if (!trimmedEmail) {
       errs.email = 'Please provide your email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactForm.email)) {
+    } else if (trimmedEmail.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       errs.email = 'Invalid email address.';
     }
-    if (!contactForm.message.trim()) errs.message = 'Please provide your message.';
+
+    if (contactForm.phone.trim()) {
+      const digits = contactForm.phone.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) {
+        errs.phone = 'Enter a valid phone number (7–15 digits).';
+      }
+    }
+
+    const trimmedMsg = contactForm.message.trim();
+    if (!trimmedMsg) {
+      errs.message = 'Please provide your message.';
+    } else if (trimmedMsg.length > 1000) {
+      errs.message = 'Message must be 1000 characters or fewer.';
+    }
 
     setFormErrors(errs);
     return Object.keys(errs).length === 0;
@@ -44,7 +65,14 @@ export default function ContactSection() {
   };
 
   const handleSendViaWhatsApp = () => {
-    const msg = `*Query from ${contactForm.name || 'Website Visitor'}*\nEmail: ${contactForm.email}\nPhone: ${contactForm.phone || 'N/A'}\nSubject: ${contactForm.subject}\nMessage: ${contactForm.message}`;
+    if (!validate()) return;
+    const safeName = sanitizeMessageText(contactForm.name, 80);
+    const safeEmail = sanitizeMessageText(contactForm.email, 120);
+    const safePhone = sanitizeMessageText(contactForm.phone, 20) || 'N/A';
+    const safeSubject = sanitizeMessageText(contactForm.subject, 80);
+    const safeMessage = sanitizeMessageText(contactForm.message, 1000);
+
+    const msg = `*Query from ${safeName || 'Website Visitor'}*\nEmail: ${safeEmail}\nPhone: ${safePhone}\nSubject: ${safeSubject}\nMessage: ${safeMessage}`;
     const url = buildWhatsAppUrl(msg);
     openWhatsAppChat(url);
   };
@@ -55,7 +83,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
           
           {/* Left Column: Direct Contact Details & Brand Info (Col 5) */}
-          <div className="lg:col-span-5 flex flex-col">
+          <Reveal variant="fade-up" className="lg:col-span-5 flex flex-col">
             <span className="section-tag">Direct Admissions Office</span>
             <h2 className="section-title">
               Get in Touch with Our Academic Counselors
@@ -157,10 +185,10 @@ export default function ContactSection() {
               </button>
             </div>
 
-          </div>
+          </Reveal>
 
           {/* Right Column: General Enquiry Form (Col 7) */}
-          <div className="lg:col-span-7 bg-[#FAF9F5] rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-sm">
+          <Reveal variant="fade-up" delay={120} className="lg:col-span-7 bg-[#FAF9F5] rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-sm">
             <h3 className="font-heading text-2xl font-bold text-slate-900 mb-2">
               Send an Academic Query
             </h3>
@@ -182,6 +210,7 @@ export default function ContactSection() {
                       value={contactForm.name}
                       onChange={handleChange}
                       placeholder="e.g. Rahul Verma"
+                      maxLength="80"
                       className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     />
                     {formErrors.name && (
@@ -200,6 +229,7 @@ export default function ContactSection() {
                       value={contactForm.email}
                       onChange={handleChange}
                       placeholder="name@example.com"
+                      maxLength="120"
                       className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     />
                     {formErrors.email && (
@@ -220,8 +250,12 @@ export default function ContactSection() {
                       value={contactForm.phone}
                       onChange={handleChange}
                       placeholder="Mobile number"
+                      maxLength="15"
                       className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                     />
+                    {formErrors.phone && (
+                      <p className="mt-1 text-xs text-rose-500">{formErrors.phone}</p>
+                    )}
                   </div>
 
                   <div>
@@ -255,6 +289,7 @@ export default function ContactSection() {
                     rows="4"
                     value={contactForm.message}
                     onChange={handleChange}
+                    maxLength="1000"
                     placeholder="Tell us about your student's school, board, target subject, or specific learning challenges..."
                     className="w-full bg-white text-slate-900 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25 focus:border-[#172B4D]"
                   />
@@ -315,7 +350,7 @@ export default function ContactSection() {
               </div>
             )}
 
-          </div>
+          </Reveal>
 
         </div>
       </div>

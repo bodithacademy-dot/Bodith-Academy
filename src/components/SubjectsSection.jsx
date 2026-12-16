@@ -1,5 +1,6 @@
 import React from 'react';
 import { SUBJECTS_DATA } from '../data/subjects';
+import Reveal from './Reveal';
 
 export default function SubjectsSection({ onSelectSubjectFilter }) {
   const handleSubjectClick = (subjectName) => {
@@ -34,6 +35,15 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
             <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
           </svg>
         );
+      case 'Leaf':
+        return (
+          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z" />
+            <path d="M12 10c0 0 2-3 5-3" />
+            <path d="M12 14c0 0-2 2-5 2" />
+            <line x1="12" y1="10" x2="12" y2="22" />
+          </svg>
+        );
       case 'Globe2':
         return (
           <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -56,22 +66,22 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
       <div className="container-custom">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <Reveal variant="fade-up" className="text-center max-w-2xl mx-auto mb-16">
           <span className="section-tag">Academic Disciplines</span>
           <h2 className="section-title">
             Subjects We Teach
           </h2>
           <p className="section-description mx-auto">
-            Deep conceptual mastery across the core four academic pillars. Designed to eliminate exam anxiety and cultivate a genuine curiosity for learning.
+            Deep conceptual mastery across our four core STEM & life-science pillars. Designed to eliminate exam anxiety and cultivate genuine curiosity.
           </p>
-        </div>
+        </Reveal>
 
         {/* 4 Subjects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SUBJECTS_DATA.map((subject) => (
+          {SUBJECTS_DATA.map((subject, idx) => (
+            <Reveal key={subject.id} variant="fade-up" delay={idx * 80} className="h-full">
             <div
-              key={subject.id}
-              className="flex flex-col rounded-2xl border border-slate-200/90 bg-[#FAF9F5] p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+              className="flex flex-col h-full rounded-2xl border border-slate-200/90 hover:border-[#F28C28]/40 bg-[#FAF9F5] p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group"
             >
               {/* Subject Image Thumbnail */}
               <div className="relative aspect-[16/9] rounded-xl overflow-hidden mb-5 bg-slate-200">
@@ -84,7 +94,7 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
 
                 {/* Subject Floating Icon */}
-                <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white/95 text-[#172B4D] border border-[#F28C28]/25 flex items-center justify-center shadow-md backdrop-blur-sm">
+                <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white/95 text-[#172B4D] border border-[#F28C28]/25 flex items-center justify-center shadow-md backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                   {renderSubjectIcon(subject.icon)}
                 </div>
 
@@ -129,8 +139,8 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
 
                 <button
                   type="button"
-                  onClick={() => handleSubjectClick(subject.name)}
-                  className="text-xs font-bold text-[#172B4D] hover:text-[#D97212] flex items-center gap-1 group-hover:translate-x-0.5 transition-all"
+                  onClick={() => handleSubjectClick(subject.filterKey || subject.name)}
+                  className="text-xs font-bold text-[#172B4D] hover:text-[#D97212] flex items-center gap-1 group-hover:translate-x-1 transition-all"
                 >
                   <span>View Courses</span>
                   <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -141,6 +151,7 @@ export default function SubjectsSection({ onSelectSubjectFilter }) {
               </div>
 
             </div>
+            </Reveal>
           ))}
         </div>
 

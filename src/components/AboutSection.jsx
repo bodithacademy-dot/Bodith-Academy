@@ -1,6 +1,7 @@
 import React from 'react';
 import { BRAND_CONFIG } from '../config/constants';
 import completeLogo from '../Asserts/Artboard 1 copy-100.jpg.jpeg';
+import Reveal from './Reveal';
 
 export default function AboutSection() {
   return (
@@ -9,19 +10,23 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Large Complete Brand Logo Showcase (Col 5) */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="rounded-3xl bg-white border border-slate-200/80 shadow-2xl p-6 sm:p-10 flex items-center justify-center min-h-[320px] sm:min-h-[400px]">
-              <img
-                src={completeLogo}
-                alt={`${BRAND_CONFIG.BRAND_NAME} — ${BRAND_CONFIG.TAGLINE}`}
-                className="w-full h-auto object-contain"
-                loading="lazy"
-              />
+          <Reveal variant="fade-scale" className="lg:col-span-5 order-2 lg:order-1 relative">
+            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#172B4D]/8 via-transparent to-[#F28C28]/12 -z-10 blur-sm" aria-hidden="true" />
+            <div className="logo-sheen rounded-3xl bg-white border border-slate-200/80 shadow-2xl overflow-hidden hover:shadow-[0_24px_48px_-12px_rgba(23,43,77,0.18)] transition-shadow duration-500">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#172B4D] via-[#244270] to-[#F28C28]" />
+              <div className="p-6 sm:p-10 flex items-center justify-center min-h-[300px] sm:min-h-[380px]">
+                <img
+                  src={completeLogo}
+                  alt={`${BRAND_CONFIG.BRAND_NAME} — ${BRAND_CONFIG.TAGLINE}`}
+                  className="w-full h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
+                  loading="lazy"
+                />
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Editorial Text & Values (Col 7) */}
-          <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col items-start">
+          <Reveal variant="fade-up" delay={120} className="lg:col-span-7 order-1 lg:order-2 flex flex-col items-start">
             <span className="section-tag">About Our Academy</span>
             <h2 className="section-title">
               Built Around How Young Minds Actually Learn
@@ -95,7 +100,7 @@ export default function AboutSection() {
               </span>
             </div>
 
-          </div>
+          </Reveal>
 
         </div>
       </div>

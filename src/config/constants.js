@@ -58,18 +58,16 @@ export const GRADES = [
 export const ALL_SUBJECTS = [
   { id: "math", name: "Mathematics", icon: "Calculator" },
   { id: "physics", name: "Physics", icon: "Atom" },
-  { id: "science", name: "Science (Chem / Bio)", icon: "FlaskConical" },
-  { id: "social", name: "Social Studies", icon: "Globe2" }
+  { id: "science", name: "Science (Grades 6–8)", icon: "FlaskConical" },
+  { id: "biology", name: "Biology (Botany & Zoology)", icon: "Leaf" }
 ];
 
 // Navigation Links
 export const NAV_LINKS = [
   { label: "Home", href: "#hero" },
-  { label: "Find Course", href: "#course-finder" },
   { label: "Programs", href: "#programs" },
   { label: "Subjects", href: "#subjects" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Our Teachers", href: "#teachers" },
+  { label: "Teachers", href: "#teachers" },
   { label: "About", href: "#about" },
   { label: "FAQs", href: "#faqs" },
   { label: "Contact", href: "#contact" }

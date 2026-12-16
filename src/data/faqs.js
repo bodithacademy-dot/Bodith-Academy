@@ -17,7 +17,7 @@ export const FAQS_DATA = [
   {
     id: "faq-3",
     question: "What subjects are available?",
-    answer: "We specialize in core academic disciplines: Mathematics, Physics, General Science (Chemistry & Biology for Grades 6–10), and Social Studies (History, Geography, and Civics). For Grades 11–12, we offer specialized advanced cohorts in Higher Mathematics and Senior Physics."
+    answer: "We specialize in Mathematics (Grades 6–12), Science (Grades 6–8 covering Physics, Chemistry, and Biology), Physics (Grades 9–12), and Senior Secondary Biology – Botany & Zoology (Grades 11–12)."
   },
   {
     id: "faq-4",

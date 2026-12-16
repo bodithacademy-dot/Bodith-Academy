@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { PROGRAMS_DATA } from '../data/programs';
 import ProgramCard from './ProgramCard';
+import Reveal from './Reveal';
 
 const QUICK_FILTER_PILLS = [
   { id: 'all', label: 'All Programs' },
@@ -142,13 +143,17 @@ export default function ProgramsSection({ activeFinderFilters, onSelectProgramFo
 
         {/* Program Cards Grid */}
         {filteredPrograms.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredPrograms.map((prog) => (
-              <ProgramCard
-                key={prog.id}
-                program={prog}
-                onEnquire={onSelectProgramForDemo}
-              />
+          <div
+            key={`${activePill}-${activeFinderFilters.grade}-${activeFinderFilters.curriculum}-${activeFinderFilters.subject}`}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-filter-in"
+          >
+            {filteredPrograms.map((prog, idx) => (
+              <Reveal key={prog.id} variant="fade-up" delay={idx * 70} className="h-full">
+                <ProgramCard
+                  program={prog}
+                  onEnquire={onSelectProgramForDemo}
+                />
+              </Reveal>
             ))}
           </div>
         ) : (

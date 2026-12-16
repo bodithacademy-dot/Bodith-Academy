@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { GRADES, CURRICULA } from '../config/constants';
+import Reveal from './Reveal';
 
 export default function CourseFinder({ onFilterChange, selectedFilters }) {
   const [selectedGrade, setSelectedGrade] = useState(selectedFilters.grade || '');
@@ -71,7 +72,7 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
   return (
     <section id="course-finder" className="relative -mt-10 sm:-mt-14 z-30 mb-16">
       <div className="container-custom">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-6 md:p-8 backdrop-blur-md">
+        <Reveal variant="fade-up" className="bg-white rounded-2xl shadow-xl border border-slate-200/90 hover:border-[#F28C28]/35 transition-colors p-6 md:p-8 backdrop-blur-md">
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
             <div>
@@ -216,7 +217,7 @@ export default function CourseFinder({ onFilterChange, selectedFilters }) {
 
           </form>
 
-        </div>
+        </Reveal>
       </div>
     </section>
   );
